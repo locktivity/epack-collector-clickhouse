@@ -1,6 +1,6 @@
 {
   "name": "clickhouse",
-  "recorded_at": "2026-10-22T16:04:14Z",
+  "recorded_at": "2026-12-01T06:28:32Z",
   "collector": "clickhouse",
   "collector_version": "record",
   "config": {
@@ -24,7 +24,7 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"106-v2Nw65+Y9MSqs0wKEbSKZS2Mbh0\""
+          "W/\"159-ONPEk4ZnzxTTWxuTqPXnPwaVbnk\""
         ],
         "X-Ratelimit-Limit": [
           "40"
@@ -36,7 +36,7 @@
           "37"
         ],
         "X-Ratelimit-Reset": [
-          "9.812"
+          "9.826"
         ]
       },
       "body": {
@@ -48,7 +48,9 @@
           "enableCoreDumps": true,
           "capabilities": {
             "snapshots": false
-          }
+          },
+          "knowledgeBasedAiSupportEnabled": true,
+          "aiDataUseForProductImprovementEnabled": true
         },
         "requestId": "00000000-0000-4000-8000-000000000001",
         "status": 200
@@ -64,7 +66,7 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"5c2-od13QVAJpCjLvOM/pm1LTpxCd1o\""
+          "W/\"5c2-9q8iuHODZ0XsI3S/YwetR1wYSEc\""
         ],
         "X-Ratelimit-Limit": [
           "40"
@@ -76,7 +78,7 @@
           "36"
         ],
         "X-Ratelimit-Reset": [
-          "9.744"
+          "9.79"
         ]
       },
       "body": {
@@ -162,7 +164,7 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"172-WXTjV2U+e+NRehj1E4/qfcuOHtA\""
+          "W/\"172-TnP1r2JSdRTaKgEkB1Npp3iLYIY\""
         ],
         "X-Ratelimit-Limit": [
           "40"
@@ -174,7 +176,7 @@
           "35"
         ],
         "X-Ratelimit-Reset": [
-          "9.627"
+          "9.751"
         ]
       },
       "body": {
@@ -183,8 +185,8 @@
             "id": "00000000-0000-4000-8000-000000000008",
             "role": "developer",
             "email": "kit+ch-pending@example.com",
-            "createdAt": "2026-10-22T14:09:10Z",
-            "expireAt": "2026-11-06T14:09:10Z",
+            "createdAt": "2026-11-20T05:08:54Z",
+            "expireAt": "2026-12-05T05:08:54Z",
             "assignedRoles": [
               {
                 "roleId": "00000000-0000-4000-8000-000000000003",
@@ -208,7 +210,7 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"84c-IsWTjqJPhAPkJP+Iuk+7lputJHc\""
+          "W/\"84c-SYnMdVp+isNmuUVZ2azPYHIgLuI\""
         ],
         "X-Ratelimit-Limit": [
           "40"
@@ -220,7 +222,7 @@
           "34"
         ],
         "X-Ratelimit-Reset": [
-          "9.529"
+          "9.713"
         ]
       },
       "body": {
@@ -239,7 +241,7 @@
               }
             ],
             "state": "enabled",
-            "usedAt": "2026-10-22T16:04:00Z",
+            "usedAt": "2026-12-01T06:27:00Z",
             "ipAccessList": [
               {
                 "source": "0.0.0.0/0",
@@ -328,7 +330,7 @@
               }
             ],
             "state": "enabled",
-            "usedAt": "2026-10-22T16:04:00Z",
+            "usedAt": "2026-12-01T06:28:00Z",
             "ipAccessList": [
               {
                 "source": "0.0.0.0/0",
@@ -354,7 +356,7 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"4346-d9NRWvmx+GAeMDc4xkIYr9Mkkmk\""
+          "W/\"4796-ULanN5DHYRRyVyJ8y5Uy9wxEX9s\""
         ],
         "X-Ratelimit-Limit": [
           "40"
@@ -366,82 +368,11 @@
           "33"
         ],
         "X-Ratelimit-Reset": [
-          "9.472"
+          "9.669"
         ]
       },
       "body": {
         "result": [
-          {
-            "id": "00000000-0000-4000-8000-000000000005",
-            "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-            "ownerId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-            "name": "sandbox-auditor",
-            "actors": [
-              "user/000000000000000000000003",
-              "apiKey/00000000-0000-4000-8000-000000000011"
-            ],
-            "policies": [
-              {
-                "id": "00000000-0000-4000-8000-000000000018",
-                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000005",
-                "allowDeny": "ALLOW",
-                "permissions": [
-                  "control-plane:organization:view"
-                ],
-                "resources": [
-                  "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b"
-                ],
-                "tags": {}
-              },
-              {
-                "id": "00000000-0000-4000-8000-000000000019",
-                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000005",
-                "allowDeny": "ALLOW",
-                "permissions": [
-                  "control-plane:service:view",
-                  "control-plane:service:view-schema-advisor"
-                ],
-                "resources": [
-                  "instance/*"
-                ],
-                "tags": {}
-              }
-            ],
-            "createdAt": "2026-10-22T14:00:11.560Z",
-            "updatedAt": "2026-10-22T14:00:11.560Z",
-            "type": "custom"
-          },
-          {
-            "id": "00000000-0000-4000-8000-000000000016",
-            "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-            "ownerId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-            "name": "epack-collector",
-            "actors": [
-              "apiKey/00000000-0000-4000-8000-000000000015"
-            ],
-            "policies": [
-              {
-                "id": "00000000-0000-4000-8000-000000000020",
-                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000016",
-                "allowDeny": "ALLOW",
-                "permissions": [
-                  "control-plane:organization:manage",
-                  "control-plane:organization:view",
-                  "control-plane:organization:view-api-keys"
-                ],
-                "resources": [
-                  "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b"
-                ],
-                "tags": {}
-              }
-            ],
-            "createdAt": "2026-10-22T14:00:11.674Z",
-            "updatedAt": "2026-10-22T15:44:07.333Z",
-            "type": "custom"
-          },
           {
             "id": "00000000-0000-4000-8000-000000000002",
             "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
@@ -453,7 +384,7 @@
             ],
             "policies": [
               {
-                "id": "00000000-0000-4000-8000-000000000021",
+                "id": "00000000-0000-4000-8000-000000000018",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
                 "roleId": "00000000-0000-4000-8000-000000000002",
                 "allowDeny": "ALLOW",
@@ -468,21 +399,7 @@
                 }
               },
               {
-                "id": "00000000-0000-4000-8000-000000000022",
-                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000002",
-                "allowDeny": "ALLOW",
-                "permissions": [
-                  "control-plane:postgres-service:manage",
-                  "control-plane:postgres-service:view"
-                ],
-                "resources": [
-                  "postgres/*"
-                ],
-                "tags": {}
-              },
-              {
-                "id": "00000000-0000-4000-8000-000000000023",
+                "id": "00000000-0000-4000-8000-000000000019",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
                 "roleId": "00000000-0000-4000-8000-000000000002",
                 "allowDeny": "ALLOW",
@@ -506,7 +423,8 @@
                   "control-plane:service:manage-clickstack-api",
                   "control-plane:service:view-schema-advisor",
                   "control-plane:service:manage-schema-advisor",
-                  "control-plane:service:manage-mcp"
+                  "control-plane:service:manage-mcp",
+                  "control-plane:service:view-monitoring"
                 ],
                 "resources": [
                   "instance/*"
@@ -514,7 +432,22 @@
                 "tags": {}
               },
               {
-                "id": "00000000-0000-4000-8000-000000000024",
+                "id": "00000000-0000-4000-8000-000000000020",
+                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+                "roleId": "00000000-0000-4000-8000-000000000002",
+                "allowDeny": "ALLOW",
+                "permissions": [
+                  "control-plane:postgres-service:view",
+                  "control-plane:postgres-service:manage",
+                  "control-plane:postgres-service:delete"
+                ],
+                "resources": [
+                  "postgres/*"
+                ],
+                "tags": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000021",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
                 "roleId": "00000000-0000-4000-8000-000000000002",
                 "allowDeny": "ALLOW",
@@ -522,6 +455,7 @@
                   "control-plane:organization:view",
                   "control-plane:organization:manage",
                   "control-plane:organization:create-service",
+                  "control-plane:organization:view-members",
                   "control-plane:organization:manage-billing",
                   "control-plane:organization:view-billing",
                   "control-plane:organization:view-api-keys",
@@ -531,6 +465,8 @@
                   "control-plane:organization:view-notification-settings",
                   "control-plane:organization:manage-notification-settings",
                   "control-plane:organization:view-activities",
+                  "control-plane:organization:view-udfs",
+                  "control-plane:organization:manage-udfs",
                   "control-plane:support:manage",
                   "control-plane:librechat:manage"
                 ],
@@ -541,35 +477,7 @@
               }
             ],
             "createdAt": "2026-02-03T17:10:10.145Z",
-            "updatedAt": "2026-10-22T15:17:03.277Z",
-            "type": "system"
-          },
-          {
-            "id": "00000000-0000-4000-8000-000000000025",
-            "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-            "ownerId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-            "name": "Organization API Reader",
-            "actors": [],
-            "policies": [
-              {
-                "id": "00000000-0000-4000-8000-000000000026",
-                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000025",
-                "allowDeny": "ALLOW",
-                "permissions": [
-                  "control-plane:organization:view",
-                  "control-plane:organization:view-api-keys",
-                  "control-plane:organization:create-api-keys",
-                  "control-plane:support:manage"
-                ],
-                "resources": [
-                  "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b"
-                ],
-                "tags": {}
-              }
-            ],
-            "createdAt": "2026-02-03T17:10:10.224Z",
-            "updatedAt": "2026-10-22T15:17:03.281Z",
+            "updatedAt": "2026-12-01T06:17:03.124Z",
             "type": "system"
           },
           {
@@ -582,12 +490,13 @@
             ],
             "policies": [
               {
-                "id": "00000000-0000-4000-8000-000000000027",
+                "id": "00000000-0000-4000-8000-000000000022",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
                 "roleId": "00000000-0000-4000-8000-000000000006",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:organization:view",
+                  "control-plane:organization:view-udfs",
                   "control-plane:organization:manage-billing",
                   "control-plane:organization:view-billing",
                   "control-plane:support:manage"
@@ -599,23 +508,24 @@
               }
             ],
             "createdAt": "2026-02-03T17:10:10.302Z",
-            "updatedAt": "2026-10-22T15:17:03.284Z",
+            "updatedAt": "2026-12-01T06:17:03.127Z",
             "type": "system"
           },
           {
-            "id": "00000000-0000-4000-8000-000000000028",
+            "id": "00000000-0000-4000-8000-000000000023",
             "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "ownerId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "name": "Service API Reader",
             "actors": [],
             "policies": [
               {
-                "id": "00000000-0000-4000-8000-000000000029",
+                "id": "00000000-0000-4000-8000-000000000024",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000028",
+                "roleId": "00000000-0000-4000-8000-000000000023",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:organization:view",
+                  "control-plane:organization:view-udfs",
                   "control-plane:organization:view-api-keys",
                   "control-plane:organization:create-api-keys",
                   "control-plane:support:manage"
@@ -626,9 +536,9 @@
                 "tags": {}
               },
               {
-                "id": "00000000-0000-4000-8000-000000000030",
+                "id": "00000000-0000-4000-8000-000000000025",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000028",
+                "roleId": "00000000-0000-4000-8000-000000000023",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:postgres-service:view"
@@ -639,9 +549,9 @@
                 "tags": {}
               },
               {
-                "id": "00000000-0000-4000-8000-000000000031",
+                "id": "00000000-0000-4000-8000-000000000026",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000028",
+                "roleId": "00000000-0000-4000-8000-000000000023",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:service:view",
@@ -650,7 +560,8 @@
                   "control-plane:service:view-private-endpoints",
                   "control-plane:service:view-query-api-endpoints",
                   "control-plane:service:view-scaling-config",
-                  "control-plane:service:view-schema-advisor"
+                  "control-plane:service:view-schema-advisor",
+                  "control-plane:service:view-monitoring"
                 ],
                 "resources": [
                   "instance/*"
@@ -659,23 +570,24 @@
               }
             ],
             "createdAt": "2026-02-03T17:10:10.379Z",
-            "updatedAt": "2026-10-22T15:17:03.289Z",
+            "updatedAt": "2026-12-01T06:17:03.129Z",
             "type": "system"
           },
           {
-            "id": "00000000-0000-4000-8000-000000000032",
+            "id": "00000000-0000-4000-8000-000000000027",
             "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "ownerId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "name": "Service API Admin",
             "actors": [],
             "policies": [
               {
-                "id": "00000000-0000-4000-8000-000000000033",
+                "id": "00000000-0000-4000-8000-000000000028",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000032",
+                "roleId": "00000000-0000-4000-8000-000000000027",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:organization:view",
+                  "control-plane:organization:view-udfs",
                   "control-plane:organization:view-api-keys",
                   "control-plane:organization:create-api-keys",
                   "control-plane:support:manage"
@@ -686,23 +598,9 @@
                 "tags": {}
               },
               {
-                "id": "00000000-0000-4000-8000-000000000034",
+                "id": "00000000-0000-4000-8000-000000000029",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000032",
-                "allowDeny": "ALLOW",
-                "permissions": [
-                  "control-plane:postgres-service:view",
-                  "control-plane:postgres-service:manage"
-                ],
-                "resources": [
-                  "postgres/*"
-                ],
-                "tags": {}
-              },
-              {
-                "id": "00000000-0000-4000-8000-000000000035",
-                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000032",
+                "roleId": "00000000-0000-4000-8000-000000000027",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:service:view",
@@ -724,16 +622,32 @@
                   "control-plane:service:manage-clickstack-api",
                   "control-plane:service:view-schema-advisor",
                   "control-plane:service:manage-schema-advisor",
-                  "control-plane:service:manage-mcp"
+                  "control-plane:service:manage-mcp",
+                  "control-plane:service:view-monitoring"
                 ],
                 "resources": [
                   "instance/*"
                 ],
                 "tags": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000030",
+                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+                "roleId": "00000000-0000-4000-8000-000000000027",
+                "allowDeny": "ALLOW",
+                "permissions": [
+                  "control-plane:postgres-service:view",
+                  "control-plane:postgres-service:manage",
+                  "control-plane:postgres-service:delete"
+                ],
+                "resources": [
+                  "postgres/*"
+                ],
+                "tags": {}
               }
             ],
             "createdAt": "2026-02-03T17:10:10.456Z",
-            "updatedAt": "2026-10-22T15:17:03.292Z",
+            "updatedAt": "2026-12-01T06:17:03.131Z",
             "type": "system"
           },
           {
@@ -747,12 +661,13 @@
             ],
             "policies": [
               {
-                "id": "00000000-0000-4000-8000-000000000036",
+                "id": "00000000-0000-4000-8000-000000000031",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
                 "roleId": "00000000-0000-4000-8000-000000000003",
                 "allowDeny": "ALLOW",
                 "permissions": [
-                  "control-plane:organization:view"
+                  "control-plane:organization:view",
+                  "control-plane:organization:view-udfs"
                 ],
                 "resources": [
                   "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b"
@@ -761,7 +676,7 @@
               }
             ],
             "createdAt": "2026-02-03T17:10:10.537Z",
-            "updatedAt": "2026-10-22T15:17:03.295Z",
+            "updatedAt": "2026-12-01T06:17:03.133Z",
             "type": "system"
           },
           {
@@ -774,7 +689,7 @@
             ],
             "policies": [
               {
-                "id": "00000000-0000-4000-8000-000000000037",
+                "id": "00000000-0000-4000-8000-000000000032",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
                 "roleId": "00000000-0000-4000-8000-000000000004",
                 "allowDeny": "ALLOW",
@@ -789,7 +704,22 @@
                 }
               },
               {
-                "id": "00000000-0000-4000-8000-000000000038",
+                "id": "00000000-0000-4000-8000-000000000033",
+                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+                "roleId": "00000000-0000-4000-8000-000000000004",
+                "allowDeny": "ALLOW",
+                "permissions": [
+                  "control-plane:organization:view",
+                  "control-plane:organization:view-udfs",
+                  "control-plane:support:manage"
+                ],
+                "resources": [
+                  "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b"
+                ],
+                "tags": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000034",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
                 "roleId": "00000000-0000-4000-8000-000000000004",
                 "allowDeny": "ALLOW",
@@ -802,21 +732,7 @@
                 "tags": {}
               },
               {
-                "id": "00000000-0000-4000-8000-000000000039",
-                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000004",
-                "allowDeny": "ALLOW",
-                "permissions": [
-                  "control-plane:organization:view",
-                  "control-plane:support:manage"
-                ],
-                "resources": [
-                  "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b"
-                ],
-                "tags": {}
-              },
-              {
-                "id": "00000000-0000-4000-8000-000000000040",
+                "id": "00000000-0000-4000-8000-000000000035",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
                 "roleId": "00000000-0000-4000-8000-000000000004",
                 "allowDeny": "ALLOW",
@@ -827,7 +743,8 @@
                   "control-plane:service:view-private-endpoints",
                   "control-plane:service:view-query-api-endpoints",
                   "control-plane:service:view-scaling-config",
-                  "control-plane:service:view-schema-advisor"
+                  "control-plane:service:view-schema-advisor",
+                  "control-plane:service:view-monitoring"
                 ],
                 "resources": [
                   "instance/*"
@@ -836,20 +753,20 @@
               }
             ],
             "createdAt": "2026-02-03T17:10:10.612Z",
-            "updatedAt": "2026-10-22T15:17:03.297Z",
+            "updatedAt": "2026-12-01T06:17:03.135Z",
             "type": "system"
           },
           {
-            "id": "00000000-0000-4000-8000-000000000041",
+            "id": "00000000-0000-4000-8000-000000000036",
             "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "ownerId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "name": "Service Admin",
             "actors": [],
             "policies": [
               {
-                "id": "00000000-0000-4000-8000-000000000042",
+                "id": "00000000-0000-4000-8000-000000000037",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000041",
+                "roleId": "00000000-0000-4000-8000-000000000036",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "sql-console:database:access"
@@ -862,26 +779,13 @@
                 }
               },
               {
-                "id": "00000000-0000-4000-8000-000000000043",
+                "id": "00000000-0000-4000-8000-000000000038",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000041",
-                "allowDeny": "ALLOW",
-                "permissions": [
-                  "control-plane:postgres-service:view",
-                  "control-plane:postgres-service:manage"
-                ],
-                "resources": [
-                  "postgres/*"
-                ],
-                "tags": {}
-              },
-              {
-                "id": "00000000-0000-4000-8000-000000000044",
-                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000041",
+                "roleId": "00000000-0000-4000-8000-000000000036",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:organization:view",
+                  "control-plane:organization:view-udfs",
                   "control-plane:support:manage"
                 ],
                 "resources": [
@@ -890,9 +794,9 @@
                 "tags": {}
               },
               {
-                "id": "00000000-0000-4000-8000-000000000045",
+                "id": "00000000-0000-4000-8000-000000000039",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000041",
+                "roleId": "00000000-0000-4000-8000-000000000036",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:service:view",
@@ -914,32 +818,78 @@
                   "control-plane:service:manage-clickstack-api",
                   "control-plane:service:view-schema-advisor",
                   "control-plane:service:manage-schema-advisor",
-                  "control-plane:service:manage-mcp"
+                  "control-plane:service:manage-mcp",
+                  "control-plane:service:view-monitoring"
                 ],
                 "resources": [
                   "instance/*"
                 ],
                 "tags": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000040",
+                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+                "roleId": "00000000-0000-4000-8000-000000000036",
+                "allowDeny": "ALLOW",
+                "permissions": [
+                  "control-plane:postgres-service:view",
+                  "control-plane:postgres-service:manage",
+                  "control-plane:postgres-service:delete"
+                ],
+                "resources": [
+                  "postgres/*"
+                ],
+                "tags": {}
               }
             ],
             "createdAt": "2026-02-03T17:10:10.693Z",
-            "updatedAt": "2026-10-22T15:17:03.300Z",
+            "updatedAt": "2026-12-01T06:17:03.137Z",
             "type": "system"
           },
           {
-            "id": "00000000-0000-4000-8000-000000000046",
+            "id": "00000000-0000-4000-8000-000000000041",
+            "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+            "ownerId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+            "name": "Organization API Reader",
+            "actors": [],
+            "policies": [
+              {
+                "id": "00000000-0000-4000-8000-000000000042",
+                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+                "roleId": "00000000-0000-4000-8000-000000000041",
+                "allowDeny": "ALLOW",
+                "permissions": [
+                  "control-plane:organization:view",
+                  "control-plane:organization:view-udfs",
+                  "control-plane:organization:view-api-keys",
+                  "control-plane:organization:create-api-keys",
+                  "control-plane:support:manage"
+                ],
+                "resources": [
+                  "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b"
+                ],
+                "tags": {}
+              }
+            ],
+            "createdAt": "2026-02-03T17:10:10.224Z",
+            "updatedAt": "2026-12-01T06:17:03.126Z",
+            "type": "system"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000043",
             "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "ownerId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "name": "Basic Service API Reader",
             "actors": [],
             "policies": [
               {
-                "id": "00000000-0000-4000-8000-000000000047",
+                "id": "00000000-0000-4000-8000-000000000044",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000046",
+                "roleId": "00000000-0000-4000-8000-000000000043",
                 "allowDeny": "ALLOW",
                 "permissions": [
-                  "control-plane:organization:view"
+                  "control-plane:organization:view",
+                  "control-plane:organization:view-udfs"
                 ],
                 "resources": [
                   "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b"
@@ -947,9 +897,9 @@
                 "tags": {}
               },
               {
-                "id": "00000000-0000-4000-8000-000000000048",
+                "id": "00000000-0000-4000-8000-000000000045",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000046",
+                "roleId": "00000000-0000-4000-8000-000000000043",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:postgres-service:view"
@@ -960,13 +910,14 @@
                 "tags": {}
               },
               {
-                "id": "00000000-0000-4000-8000-000000000049",
+                "id": "00000000-0000-4000-8000-000000000046",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000046",
+                "roleId": "00000000-0000-4000-8000-000000000043",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:service:view",
-                  "control-plane:service:view-schema-advisor"
+                  "control-plane:service:view-schema-advisor",
+                  "control-plane:service:view-monitoring"
                 ],
                 "resources": [
                   "instance/*"
@@ -975,23 +926,24 @@
               }
             ],
             "createdAt": "2026-02-03T17:10:10.772Z",
-            "updatedAt": "2026-10-22T15:17:03.303Z",
+            "updatedAt": "2026-12-01T06:17:03.138Z",
             "type": "system"
           },
           {
-            "id": "00000000-0000-4000-8000-000000000050",
+            "id": "00000000-0000-4000-8000-000000000047",
             "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "ownerId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "name": "Basic Service Reader",
             "actors": [],
             "policies": [
               {
-                "id": "00000000-0000-4000-8000-000000000051",
+                "id": "00000000-0000-4000-8000-000000000048",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000050",
+                "roleId": "00000000-0000-4000-8000-000000000047",
                 "allowDeny": "ALLOW",
                 "permissions": [
-                  "control-plane:organization:view"
+                  "control-plane:organization:view",
+                  "control-plane:organization:view-udfs"
                 ],
                 "resources": [
                   "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b"
@@ -999,9 +951,9 @@
                 "tags": {}
               },
               {
-                "id": "00000000-0000-4000-8000-000000000052",
+                "id": "00000000-0000-4000-8000-000000000049",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000050",
+                "roleId": "00000000-0000-4000-8000-000000000047",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:postgres-service:view"
@@ -1012,9 +964,9 @@
                 "tags": {}
               },
               {
-                "id": "00000000-0000-4000-8000-000000000053",
+                "id": "00000000-0000-4000-8000-000000000050",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000050",
+                "roleId": "00000000-0000-4000-8000-000000000047",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:service:view",
@@ -1023,7 +975,8 @@
                   "control-plane:service:view-private-endpoints",
                   "control-plane:service:view-query-api-endpoints",
                   "control-plane:service:view-scaling-config",
-                  "control-plane:service:view-schema-advisor"
+                  "control-plane:service:view-schema-advisor",
+                  "control-plane:service:view-monitoring"
                 ],
                 "resources": [
                   "instance/*"
@@ -1032,10 +985,88 @@
               }
             ],
             "createdAt": "2026-03-11T15:48:59.383Z",
-            "updatedAt": "2026-10-22T15:17:03.306Z",
+            "updatedAt": "2026-12-01T06:17:03.140Z",
             "type": "system"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000016",
+            "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+            "ownerId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+            "name": "epack-collector",
+            "actors": [
+              "apiKey/00000000-0000-4000-8000-000000000015"
+            ],
+            "policies": [
+              {
+                "id": "00000000-0000-4000-8000-000000000051",
+                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+                "roleId": "00000000-0000-4000-8000-000000000016",
+                "allowDeny": "ALLOW",
+                "permissions": [
+                  "control-plane:organization:manage",
+                  "control-plane:organization:view",
+                  "control-plane:organization:view-api-keys",
+                  "control-plane:organization:view-members",
+                  "control-plane:organization:manage-udfs",
+                  "control-plane:organization:view-udfs"
+                ],
+                "resources": [
+                  "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b"
+                ],
+                "tags": {}
+              }
+            ],
+            "createdAt": "2026-10-22T14:00:11.674Z",
+            "updatedAt": "2026-10-22T15:44:07.333Z",
+            "type": "custom"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000005",
+            "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+            "ownerId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+            "name": "sandbox-auditor",
+            "actors": [
+              "user/000000000000000000000003",
+              "apiKey/00000000-0000-4000-8000-000000000011"
+            ],
+            "policies": [
+              {
+                "id": "00000000-0000-4000-8000-000000000052",
+                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+                "roleId": "00000000-0000-4000-8000-000000000005",
+                "allowDeny": "ALLOW",
+                "permissions": [
+                  "control-plane:service:view",
+                  "control-plane:service:view-schema-advisor",
+                  "control-plane:service:view-monitoring"
+                ],
+                "resources": [
+                  "instance/*"
+                ],
+                "tags": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000053",
+                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+                "roleId": "00000000-0000-4000-8000-000000000005",
+                "allowDeny": "ALLOW",
+                "permissions": [
+                  "control-plane:organization:view",
+                  "control-plane:organization:view-udfs"
+                ],
+                "resources": [
+                  "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b"
+                ],
+                "tags": {}
+              }
+            ],
+            "createdAt": "2026-10-22T14:00:11.560Z",
+            "updatedAt": "2026-10-22T14:00:11.560Z",
+            "type": "custom"
           }
         ],
+        "limit": 250,
+        "nextCursor": null,
         "requestId": "00000000-0000-4000-8000-000000000054",
         "status": 200
       }
@@ -1059,12 +1090,12 @@
         ],
         "data": [
           {
-            "version": "26.8.1.588"
+            "version": "26.8.1.780"
           }
         ],
         "rows": 1,
         "statistics": {
-          "elapsed": 0.001071163,
+          "elapsed": 0.001183801,
           "rows_read": 1,
           "bytes_read": 1
         }
@@ -1171,8 +1202,8 @@
               ""
             ],
             "host_ip": [
-              "10.87.54.187",
-              "fe80::48cd:ebff:fe41:a55a"
+              "10.87.1.221",
+              "fe80::809:4aff:fe3b:8dbe"
             ],
             "host_names": [
               "localhost",
@@ -1311,8 +1342,8 @@
               ""
             ],
             "host_ip": [
-              "10.87.54.187",
-              "fe80::48cd:ebff:fe41:a55a",
+              "10.87.1.221",
+              "fe80::809:4aff:fe3b:8dbe",
               "10.0.0.0\/8"
             ],
             "host_names": [
@@ -1334,8 +1365,8 @@
               ""
             ],
             "host_ip": [
-              "10.87.54.187",
-              "fe80::48cd:ebff:fe41:a55a",
+              "10.87.1.221",
+              "fe80::809:4aff:fe3b:8dbe",
               "10.0.0.0\/8"
             ],
             "host_names": [
@@ -1376,8 +1407,8 @@
               ""
             ],
             "host_ip": [
-              "10.87.54.187",
-              "fe80::48cd:ebff:fe41:a55a"
+              "10.87.1.221",
+              "fe80::809:4aff:fe3b:8dbe"
             ],
             "host_names": [
               "localhost",
@@ -1399,8 +1430,8 @@
               ""
             ],
             "host_ip": [
-              "10.87.54.187",
-              "fe80::48cd:ebff:fe41:a55a"
+              "10.87.1.221",
+              "fe80::809:4aff:fe3b:8dbe"
             ],
             "host_names": [
               "localhost",
@@ -1469,29 +1500,6 @@
             "host_names_like": []
           },
           {
-            "name": "prometheus-internal",
-            "storage": "users_xml",
-            "auth_types": [
-              "sha256_password"
-            ],
-            "valid_until": [
-              "1970-01-01T00:00:00Z"
-            ],
-            "second_factors": [
-              ""
-            ],
-            "host_ip": [
-              "10.1.9.101",
-              "fe80::34b9:79ff:fe27:5595",
-              "10.0.0.0\/8"
-            ],
-            "host_names": [
-              "localhost"
-            ],
-            "host_names_regexp": [],
-            "host_names_like": []
-          },
-          {
             "name": "sql-console",
             "storage": "replicated",
             "auth_types": [
@@ -1511,11 +1519,11 @@
             "host_names_like": []
           }
         ],
-        "rows": 19,
+        "rows": 18,
         "statistics": {
-          "elapsed": 0.002624047,
-          "rows_read": 19,
-          "bytes_read": 4883
+          "elapsed": 0.002836698,
+          "rows_read": 18,
+          "bytes_read": 4610
         }
       }
     },
@@ -1572,7 +1580,7 @@
         ],
         "rows": 7,
         "statistics": {
-          "elapsed": 0.001269639,
+          "elapsed": 0.001219549,
           "rows_read": 7,
           "bytes_read": 394
         }
@@ -1683,9 +1691,9 @@
         ],
         "rows": 8,
         "statistics": {
-          "elapsed": 0.0093544,
-          "rows_read": 27,
-          "bytes_read": 5419
+          "elapsed": 0.004052966,
+          "rows_read": 26,
+          "bytes_read": 5146
         }
       }
     },
@@ -1734,6 +1742,14 @@
             "type": "UInt8"
           },
           {
+            "name": "access_object",
+            "type": "String"
+          },
+          {
+            "name": "is_wildcard",
+            "type": "UInt8"
+          },
+          {
             "name": "user_storage",
             "type": "String"
           }
@@ -1748,6 +1764,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1759,6 +1777,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1770,6 +1790,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1781,6 +1803,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1792,6 +1816,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1803,6 +1829,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "REMOTE",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1814,6 +1842,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1825,6 +1855,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1836,6 +1868,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "REMOTE",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1847,6 +1881,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "replicated"
           },
           {
@@ -1858,6 +1894,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1869,6 +1907,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1880,6 +1920,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1891,6 +1933,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "REMOTE",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1902,6 +1946,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1913,6 +1959,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1924,6 +1972,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1935,6 +1985,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "REMOTE",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1946,6 +1998,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1957,6 +2011,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1968,6 +2024,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1979,6 +2037,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -1990,6 +2050,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -2001,6 +2063,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -2012,6 +2076,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -2023,6 +2089,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -2034,6 +2102,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -2045,6 +2115,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "REMOTE",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -2056,6 +2128,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -2067,39 +2141,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
-            "user_storage": "users_xml"
-          },
-          {
-            "user_name": "prometheus-internal",
-            "role_name": null,
-            "access_type": "CREATE TEMPORARY TABLE",
-            "database": null,
-            "table": null,
-            "column": null,
-            "is_partial_revoke": 0,
-            "grant_option": 0,
-            "user_storage": "users_xml"
-          },
-          {
-            "user_name": "prometheus-internal",
-            "role_name": null,
-            "access_type": "SELECT",
-            "database": "system",
-            "table": null,
-            "column": null,
-            "is_partial_revoke": 0,
-            "grant_option": 0,
-            "user_storage": "users_xml"
-          },
-          {
-            "user_name": "prometheus-internal",
-            "role_name": null,
-            "access_type": "SHOW",
-            "database": null,
-            "table": null,
-            "column": null,
-            "is_partial_revoke": 0,
-            "grant_option": 0,
+            "access_object": "REMOTE",
+            "is_wildcard": 0,
             "user_storage": "users_xml"
           },
           {
@@ -2111,6 +2154,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2122,6 +2167,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2133,6 +2180,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2144,6 +2193,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2155,6 +2206,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2166,6 +2219,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2177,6 +2232,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2188,6 +2245,21 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": ""
+          },
+          {
+            "user_name": null,
+            "role_name": "default_role",
+            "access_type": "AI FUNCTIONS",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2199,6 +2271,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2210,6 +2284,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2221,6 +2297,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2232,6 +2310,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2243,6 +2323,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2254,6 +2336,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2265,6 +2349,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2276,6 +2362,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2287,6 +2375,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2298,6 +2388,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2309,6 +2401,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "sql-console",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2320,6 +2414,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2331,6 +2427,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2342,6 +2440,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2353,6 +2453,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2364,6 +2466,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2375,6 +2479,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2386,6 +2492,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2397,6 +2505,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2408,6 +2518,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2419,6 +2531,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2430,6 +2544,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2441,6 +2557,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2452,6 +2570,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2463,6 +2583,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2474,6 +2596,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2485,6 +2609,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2496,6 +2622,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2507,6 +2635,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2518,6 +2648,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2529,6 +2661,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2540,6 +2674,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2551,6 +2687,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2562,6 +2700,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2573,6 +2713,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2584,6 +2726,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2595,6 +2739,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2606,6 +2752,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2617,6 +2765,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2628,6 +2778,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2639,6 +2791,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2650,6 +2804,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2661,6 +2817,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2672,6 +2830,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2683,6 +2843,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2694,6 +2856,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2705,6 +2869,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2716,6 +2882,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "sql-console",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2727,6 +2895,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2738,6 +2908,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2749,6 +2921,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2760,6 +2934,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2771,6 +2947,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2782,6 +2960,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2793,6 +2973,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2804,6 +2986,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "AZURE",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2815,6 +2999,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "KAFKA",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2826,6 +3012,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "MONGO",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2837,6 +3025,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "MYSQL",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2848,6 +3038,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "NATS",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2859,6 +3051,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "POSTGRES",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2870,6 +3064,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "RABBITMQ",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2881,6 +3077,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "REDIS",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2892,6 +3090,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "REMOTE",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2903,6 +3103,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "S3",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2914,6 +3116,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "URL",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2925,6 +3129,21 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": ""
+          },
+          {
+            "user_name": null,
+            "role_name": "default_role",
+            "access_type": "SELECT",
+            "database": "system",
+            "table": "symbols",
+            "column": null,
+            "is_partial_revoke": 1,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2936,6 +3155,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2947,6 +3168,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2958,6 +3181,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2969,6 +3194,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "admin-internal",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2980,6 +3207,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "availability-monitoring-internal",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -2991,6 +3220,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "backups-internal",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3002,6 +3233,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "hyperdx-alert-internal",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3013,6 +3246,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "management-internal",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3024,6 +3259,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "monitoring-internal",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3035,6 +3272,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "observability-internal",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3046,6 +3285,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "operator-cert-internal",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3057,6 +3298,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "operator-internal",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3068,6 +3311,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "operator-sa-internal",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3079,6 +3324,34 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "prometheus-certauth-internal",
+            "is_wildcard": 0,
+            "user_storage": ""
+          },
+          {
+            "user_name": null,
+            "role_name": "default_role",
+            "access_type": "SET DEFINER",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 1,
+            "grant_option": 0,
+            "access_object": "prometheus-exporter",
+            "is_wildcard": 0,
+            "user_storage": ""
+          },
+          {
+            "user_name": null,
+            "role_name": "default_role",
+            "access_type": "SET DEFINER",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 1,
+            "grant_option": 0,
+            "access_object": "sql-console",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3090,6 +3363,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3101,6 +3376,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3112,6 +3389,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3123,6 +3402,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3134,6 +3415,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3145,6 +3428,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3156,6 +3441,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3167,6 +3454,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3178,6 +3467,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3189,6 +3480,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3200,6 +3493,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3211,6 +3506,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3222,6 +3519,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3233,6 +3532,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3244,6 +3545,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3255,6 +3558,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3266,6 +3571,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3277,6 +3584,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3288,6 +3597,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3299,6 +3610,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "AZURE",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3310,6 +3623,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "KAFKA",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3321,6 +3636,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "MONGO",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3332,6 +3649,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "MYSQL",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3343,6 +3662,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "NATS",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3354,6 +3675,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "POSTGRES",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3365,6 +3688,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "RABBITMQ",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3376,6 +3701,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "REDIS",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3387,6 +3714,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "REMOTE",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3398,6 +3727,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "S3",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3409,6 +3740,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "URL",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3420,6 +3753,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3431,6 +3766,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3442,6 +3779,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3453,6 +3792,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3464,6 +3805,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3475,6 +3818,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "MONGO",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3486,6 +3831,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "MYSQL",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3497,6 +3844,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "POSTGRES",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3508,6 +3857,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "REMOTE",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3519,6 +3870,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "S3",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3530,6 +3883,21 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "URL",
+            "is_wildcard": 0,
+            "user_storage": ""
+          },
+          {
+            "user_name": null,
+            "role_name": "sql_console_read_only",
+            "access_type": "SELECT",
+            "database": "system",
+            "table": "symbols",
+            "column": null,
+            "is_partial_revoke": 1,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3541,6 +3909,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3552,6 +3922,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3563,6 +3935,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3574,6 +3948,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "MONGO",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3585,6 +3961,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "MYSQL",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3596,6 +3974,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "POSTGRES",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3607,6 +3987,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "REMOTE",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3618,6 +4000,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "S3",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3629,6 +4013,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "URL",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3640,6 +4026,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3651,6 +4039,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3662,6 +4052,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3673,6 +4065,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "sql-console",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3684,6 +4078,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3695,6 +4091,8 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3706,6 +4104,8 @@
             "column": null,
             "is_partial_revoke": 1,
             "grant_option": 0,
+            "access_object": "sql-console",
+            "is_wildcard": 0,
             "user_storage": ""
           },
           {
@@ -3717,14 +4117,16 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
             "user_storage": ""
           }
         ],
-        "rows": 180,
+        "rows": 182,
         "statistics": {
-          "elapsed": 0.00304684,
-          "rows_read": 199,
-          "bytes_read": 18777
+          "elapsed": 0.003467892,
+          "rows_read": 200,
+          "bytes_read": 18695
         }
       }
     },
@@ -3879,7 +4281,7 @@
         ],
         "rows": 16,
         "statistics": {
-          "elapsed": 0.00146124,
+          "elapsed": 0.001527026,
           "rows_read": 16,
           "bytes_read": 1290
         }
@@ -3949,6 +4351,19 @@
             "role_name": null,
             "setting_name": "cloud_mode",
             "value": "0",
+            "min": null,
+            "max": null,
+            "writability": "CHANGEABLE_IN_READONLY",
+            "inherit_profile": null,
+            "profile_storage": "users_xml",
+            "user_storage": ""
+          },
+          {
+            "profile_name": "admin",
+            "user_name": null,
+            "role_name": null,
+            "setting_name": "allow_executable_tables",
+            "value": null,
             "min": null,
             "max": null,
             "writability": "CHANGEABLE_IN_READONLY",
@@ -4989,6 +5404,19 @@
             "role_name": null,
             "setting_name": "cloud_mode",
             "value": "0",
+            "min": null,
+            "max": null,
+            "writability": "CHANGEABLE_IN_READONLY",
+            "inherit_profile": null,
+            "profile_storage": "users_xml",
+            "user_storage": ""
+          },
+          {
+            "profile_name": "admin_fullaccess",
+            "user_name": null,
+            "role_name": null,
+            "setting_name": "allow_executable_tables",
+            "value": null,
             "min": null,
             "max": null,
             "writability": "CHANGEABLE_IN_READONLY",
@@ -6469,6 +6897,19 @@
             "profile_name": "default",
             "user_name": null,
             "role_name": null,
+            "setting_name": "allow_executable_tables",
+            "value": null,
+            "min": null,
+            "max": null,
+            "writability": "CONST",
+            "inherit_profile": null,
+            "profile_storage": "users_xml",
+            "user_storage": ""
+          },
+          {
+            "profile_name": "default",
+            "user_name": null,
+            "role_name": null,
             "setting_name": "allow_experimental_cleanup_old_data_files_compaction",
             "value": null,
             "min": null,
@@ -7496,6 +7937,19 @@
             "profile_name": "default",
             "user_name": null,
             "role_name": null,
+            "setting_name": "distributed_ddl_entry_format_version",
+            "value": null,
+            "min": null,
+            "max": null,
+            "writability": "CONST",
+            "inherit_profile": null,
+            "profile_storage": "users_xml",
+            "user_storage": ""
+          },
+          {
+            "profile_name": "default",
+            "user_name": null,
+            "role_name": null,
             "setting_name": "dynamic_disk_allow_from_env",
             "value": null,
             "min": null,
@@ -7717,6 +8171,19 @@
             "profile_name": "default",
             "user_name": null,
             "role_name": null,
+            "setting_name": "use_compact_format_in_distributed_parts_names",
+            "value": null,
+            "min": null,
+            "max": null,
+            "writability": "CONST",
+            "inherit_profile": null,
+            "profile_storage": "users_xml",
+            "user_storage": ""
+          },
+          {
+            "profile_name": "default",
+            "user_name": null,
+            "role_name": null,
             "setting_name": "use_json_alias_for_old_object_type",
             "value": null,
             "min": null,
@@ -7731,6 +8198,19 @@
             "user_name": null,
             "role_name": null,
             "setting_name": "s3_allow_server_credentials_in_user_queries",
+            "value": "0",
+            "min": null,
+            "max": null,
+            "writability": null,
+            "inherit_profile": null,
+            "profile_storage": "users_xml",
+            "user_storage": ""
+          },
+          {
+            "profile_name": "default",
+            "user_name": null,
+            "role_name": null,
+            "setting_name": "allow_executable_tables",
             "value": "0",
             "min": null,
             "max": null,
@@ -8957,6 +9437,19 @@
             "min": null,
             "max": null,
             "writability": null,
+            "inherit_profile": null,
+            "profile_storage": "users_xml",
+            "user_storage": ""
+          },
+          {
+            "profile_name": "escalation_full_admin",
+            "user_name": null,
+            "role_name": null,
+            "setting_name": "allow_executable_tables",
+            "value": null,
+            "min": null,
+            "max": null,
+            "writability": "CHANGEABLE_IN_READONLY",
             "inherit_profile": null,
             "profile_storage": "users_xml",
             "user_storage": ""
@@ -10965,19 +11458,6 @@
           },
           {
             "profile_name": null,
-            "user_name": "prometheus-internal",
-            "role_name": null,
-            "setting_name": null,
-            "value": null,
-            "min": null,
-            "max": null,
-            "writability": null,
-            "inherit_profile": "readonly",
-            "profile_storage": "",
-            "user_storage": "users_xml"
-          },
-          {
-            "profile_name": null,
             "user_name": "sql-console",
             "role_name": null,
             "setting_name": null,
@@ -11016,11 +11496,11 @@
             "user_storage": ""
           }
         ],
-        "rows": 544,
+        "rows": 550,
         "statistics": {
-          "elapsed": 0.011686722,
-          "rows_read": 579,
-          "bytes_read": 75063
+          "elapsed": 0.007431716,
+          "rows_read": 584,
+          "bytes_read": 75522
         }
       }
     },
@@ -11111,7 +11591,7 @@
         ],
         "rows": 3,
         "statistics": {
-          "elapsed": 0.002008681,
+          "elapsed": 0.002119709,
           "rows_read": 3,
           "bytes_read": 384
         }
@@ -11252,7 +11732,7 @@
         ],
         "rows": 3,
         "statistics": {
-          "elapsed": 0.008561655,
+          "elapsed": 0.004071016,
           "rows_read": 6,
           "bytes_read": 794
         }
@@ -11324,7 +11804,7 @@
         ],
         "rows": 1,
         "statistics": {
-          "elapsed": 0.001661239,
+          "elapsed": 0.001685217,
           "rows_read": 1,
           "bytes_read": 162
         }
