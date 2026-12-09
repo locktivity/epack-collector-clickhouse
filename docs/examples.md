@@ -5,7 +5,7 @@ Counts for the console and one service, at the default `trust` level:
 ```yaml
 collectors:
   clickhouse:
-    source: locktivity/epack-collector-clickhouse@^0.1
+    source: locktivity/epack-collector-clickhouse@^0.2
     config:
       organization_id: 8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b
       services:
@@ -23,7 +23,7 @@ At `audit`, for two services, the second read as a database user named `evidence
 ```yaml
 collectors:
   clickhouse:
-    source: locktivity/epack-collector-clickhouse@^0.1
+    source: locktivity/epack-collector-clickhouse@^0.2
     config:
       organization_id: 8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b
       services:
@@ -44,7 +44,7 @@ With no `services`, the collector reads only the Cloud API and needs no database
 ```yaml
 collectors:
   clickhouse:
-    source: locktivity/epack-collector-clickhouse@^0.1
+    source: locktivity/epack-collector-clickhouse@^0.2
     config:
       organization_id: 8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b
     secrets:
