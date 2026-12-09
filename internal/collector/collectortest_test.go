@@ -91,6 +91,7 @@ func TestCollectorKit(t *testing.T) {
 			kitOlderServerGrants(),
 			kitSQLConsoleRoles(),
 			kitNoRolesListed(),
+			kitRolesOverTwoPages(),
 			kitCustomAdminRole(),
 			kitExpiredNoPassword(),
 			kitAPIKeysFail("API keys call fails with a server error", http.StatusInternalServerError, apiError(500, "INTERNAL_SERVER_ERROR"), map[string]any{
@@ -435,6 +436,38 @@ func kitNoRolesListed() collectortest.Scenario {
 			artifactPath:  {"/console_roles": collectortest.Absent},
 			accessPath:    {"/admins/admins_present": true, "/admins/admin_count": collectortest.Absent, "/admins/admin_share_pct": collectortest.Absent},
 			kitResultPath: result,
+		},
+	}
+}
+
+// kitRolesOverTwoPages answers the roles call in two pages, as the API does
+// past 250 roles, and the collector reads the roles of both.
+func kitRolesOverTwoPages() collectortest.Scenario {
+	var roles []json.RawMessage
+	if err := json.Unmarshal([]byte(kitRolesBody), &roles); err != nil {
+		panic(err)
+	}
+	page := func(cursor, next string, result []json.RawMessage) collectortest.Response {
+		body, err := json.Marshal(result)
+		if err != nil {
+			panic(err)
+		}
+		return collectortest.Response{
+			URL:  kitAPI + "/roles?" + cursor,
+			Body: `{"status": 200, "requestId": "0b6f7c1e-3a2d-4c5b-8e9f-102132435469", "limit": 2, "nextCursor": ` + next + `, "result": ` + string(body) + `}`,
+		}
+	}
+	responses := kitConsole(page("", `"r3"`, roles[:2]))
+	responses = append(responses, page("cursor=r3", "null", roles[2:]))
+	return collectortest.Scenario{
+		Name:      "roles listed over two pages",
+		Responses: append(responses, kitDatabase()...),
+		Expect: map[string]map[string]any{
+			artifactPath: {
+				"/console_roles/total_count":      4,
+				"/console_roles/custom_count":     2,
+				"/console_roles/inventory/3/name": "sandbox-auditor",
+			},
 		},
 	}
 }

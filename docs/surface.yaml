@@ -2,9 +2,9 @@ vendor: ClickHouse Cloud
 spec:
   source: https://api.clickhouse.cloud/v1
   path: the OpenAPI document the API serves at its root
-  revision: info.version 1.0, fetched 2026-11-13 22:30 UTC
+  revision: info.version 1.0, fetched 2026-12-09 18:30 UTC
   url: https://api.clickhouse.cloud/v1
-  sha256: 8f6d0a7918ca333deb2acc749aaa35423902bc864ef2ee6d49cdc5a6080fc4ba
+  sha256: 956b9d96a23930b8ff07190a3158ca6443610c57a8bdb02c106f6541db571565
 scope:
   methods: [get]
 
@@ -41,10 +41,11 @@ not_collected:
       Each service as the Cloud API describes it: its IP access list,
       endpoints and private endpoint configuration, the JWT providers it
       trusts for sign-in, its ClickHouse server settings, its replica-aware
-      routing, and its encryption key settings. The collector reads each
-      configured service through SQL, as the database user the configuration
-      names.
-    operations: [instanceGetList, instanceGet, instancePrivateEndpointConfigGet, instanceQueryEndpointGet, jwtProviderGetList, jwtProviderGet, serviceClickhouseSettingsListGet, serviceClickhouseSettingGet, serviceClickhouseSettingsSchemaGet, replicaAwareRoutingGet]
+      routing, its encryption key settings, and the warehouse it shares
+      storage with, including the warehouse's release channel. The collector
+      reads each configured service through SQL, as the database user the
+      configuration names.
+    operations: [instanceGetList, instanceGet, instancePrivateEndpointConfigGet, instanceQueryEndpointGet, jwtProviderGetList, jwtProviderGet, serviceClickhouseSettingsListGet, serviceClickhouseSettingGet, serviceClickhouseSettingsSchemaGet, replicaAwareRoutingGet, warehouseGetList, warehouseGet]
   - title: Backups and snapshots
     says: >-
       Each service's backup configuration, backup bucket and backup history,
@@ -70,9 +71,10 @@ not_collected:
   - title: Bring your own cloud
     says: >-
       Bring-your-own-cloud infrastructure: its details, private endpoint
-      configuration, provisioning progress, tags, and the access the customer
-      has authorized ClickHouse to it.
-    operations: [organizationByocInfrastructureGet, organizationByocInfrastructurePrivateEndpointConfigGet, organizationByocInfrastructureProgressGet, organizationByocInfrastructureTagsGet, organizationByocInfrastructureCustomerAuthorizedAccessGet]
+      configuration, provisioning progress, tags, the access the customer has
+      authorized ClickHouse to it, and the hostnames and ports each service in
+      it can be reached on.
+    operations: [organizationByocInfrastructureGet, organizationByocInfrastructurePrivateEndpointConfigGet, organizationByocInfrastructureProgressGet, organizationByocInfrastructureTagsGet, organizationByocInfrastructureCustomerAuthorizedAccessGet, instanceByocConnectionEndpointsGet]
   - title: Postgres services
     says: >-
       The organization's Postgres services: their configuration, CA
@@ -87,7 +89,7 @@ not_collected:
 irrelevant:
   - reason: Metrics, billing, quotas, notifications and capacity settings
     tags: [Prometheus, Billing, Notifications]
-    operations: [organizationQuotasGetList, organizationQuotaGet, organizationPublicPreviewsGetList, serviceProfilesList, scalingScheduleGet, upgradeWindowGet]
+    operations: [organizationQuotasGetList, organizationQuotaGet, organizationPublicPreviewsGetList, serviceProfilesList, scalingScheduleGet, upgradeWindowGet, organizationRegionsGetList]
   - reason: User-defined functions, which are code rather than access
     tags: [UDF]
   - reason: Detail of, or another view on, what the collector already reads
