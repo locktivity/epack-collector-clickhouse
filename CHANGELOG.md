@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.2.6
+
 - The console roles are read page by page, following `nextCursor`. The Cloud API now returns at most 250 roles a page, and through v0.2.5 the collector read only the first, so an organization with more roles got a short list with no gap.
 - `docs/surface.yaml` checks against the ClickHouse Cloud API description fetched on 2026-12-09. Its new read operations, for warehouses, regions, BYOC connection endpoints, Postgres private endpoints and blocking queries, ClickStack apps, and inference and observability costs, each have a verdict, and `docs/coverage.md` lists them.
 
