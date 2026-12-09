@@ -65,6 +65,9 @@ const (
 	// maxKeyPages caps how many pages of API keys the client reads, at 250
 	// keys a page.
 	maxKeyPages = 200
+	// maxRolePages caps how many pages of console roles the client reads, at
+	// 250 roles a page.
+	maxRolePages = 200
 )
 
 // Cloud reads one organization through the Cloud API. Its calls go through
@@ -330,29 +333,47 @@ func (c *Cloud) ListKeys(ctx context.Context) ([]APIKey, error) {
 // Every organization has the system roles, so the list is never empty.
 var ErrRolesHidden = errors.New(OpListRoles + ": the API returned no roles, and an organization always has its system roles")
 
-// ListRoles lists the organization's console roles. It needs
-// control-plane:organization:manage, which can also change the organization.
-// An empty list is ErrRolesHidden, coded permission_denied.
+// ListRoles lists the organization's console roles, following nextCursor
+// from page to page. It needs control-plane:organization:manage, which can
+// also change the organization. An empty list is ErrRolesHidden, coded
+// permission_denied.
 func (c *Cloud) ListRoles(ctx context.Context) ([]Role, error) {
-	var env struct {
-		Result []Role `json:"result"`
-	}
-	resp, err := c.get(ctx, OpListRoles, c.orgPath()+"/roles", &env)
-	if err != nil {
-		return nil, err
-	}
-	if env.Result == nil {
-		return nil, componentsdk.ResponseError(resp, invalidResponse(OpListRoles, "has no list of roles"))
-	}
-	if len(env.Result) == 0 {
-		return nil, componentsdk.ResponseError(resp, componentsdk.CodeError(componentsdk.CodePermissionDenied, ErrRolesHidden))
-	}
-	for _, r := range env.Result {
-		if r.Name == "" || r.Type == "" || r.Actors == nil {
-			return nil, componentsdk.ResponseError(resp, invalidResponse(OpListRoles, "lists a role with no name, type, or actors"))
+	var roles []Role
+	cursor := ""
+	for range maxRolePages {
+		path := c.orgPath() + "/roles"
+		if cursor != "" {
+			path += "?" + url.Values{"cursor": {cursor}}.Encode()
 		}
+		var env struct {
+			Result     []Role  `json:"result"`
+			NextCursor *string `json:"nextCursor"`
+		}
+		resp, err := c.get(ctx, OpListRoles, path, &env)
+		if err != nil {
+			return nil, err
+		}
+		if env.Result == nil {
+			return nil, componentsdk.ResponseError(resp, invalidResponse(OpListRoles, "has no list of roles"))
+		}
+		for _, r := range env.Result {
+			if r.Name == "" || r.Type == "" || r.Actors == nil {
+				return nil, componentsdk.ResponseError(resp, invalidResponse(OpListRoles, "lists a role with no name, type, or actors"))
+			}
+		}
+		roles = append(roles, env.Result...)
+		if env.NextCursor == nil || *env.NextCursor == "" {
+			if len(roles) == 0 {
+				return nil, componentsdk.ResponseError(resp, componentsdk.CodeError(componentsdk.CodePermissionDenied, ErrRolesHidden))
+			}
+			return roles, nil
+		}
+		if *env.NextCursor == cursor {
+			return nil, componentsdk.ResponseError(resp, invalidResponse(OpListRoles, "repeats the cursor it was sent"))
+		}
+		cursor = *env.NextCursor
 	}
-	return env.Result, nil
+	return nil, componentsdk.CodeError(componentsdk.CodeInvalidResponse, fmt.Errorf("%s: more than %d pages of roles", OpListRoles, maxRolePages))
 }
 
 // get sends a GET named op and decodes the JSON response into out. It

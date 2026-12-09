@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The console roles are read page by page, following `nextCursor`. The Cloud API now returns at most 250 roles a page, and through v0.2.5 the collector read only the first, so an organization with more roles got a short list with no gap.
+- `docs/surface.yaml` checks against the ClickHouse Cloud API description fetched on 2026-12-09. Its new read operations, for warehouses, regions, BYOC connection endpoints, Postgres private endpoints and blocking queries, ClickStack apps, and inference and observability costs, each have a verdict, and `docs/coverage.md` lists them.
+
 ## v0.2.5
 
 - The Not Collected section of `docs/overview.md` is rendered from `docs/surface.yaml`, which gives a verdict to every read operation of the ClickHouse Cloud API description that the collector's recordings never call, so the list comes from ClickHouse's description rather than from memory. A new `docs/coverage.md` lists what the collector reads, by area, every operation it leaves out with the reason, and the SQL queries to each service that the Cloud API description does not cover.

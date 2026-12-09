@@ -1,14 +1,14 @@
 # ClickHouse Cloud API coverage
 
-What the collector reads of the ClickHouse Cloud API, and what it leaves out, checked against the ClickHouse Cloud API description at revision info.version 1.0, fetched 2026-11-13 22:30 UTC: https://api.clickhouse.cloud/v1, the OpenAPI document the API serves at its root.
+What the collector reads of the ClickHouse Cloud API, and what it leaves out, checked against the ClickHouse Cloud API description at revision info.version 1.0, fetched 2026-12-09 18:30 UTC: https://api.clickhouse.cloud/v1, the OpenAPI document the API serves at its root.
 
 | | Operations |
 |---|---|
-| In the description | 185 |
-| Read operations in scope | 86 |
+| In the description | 205 |
+| Read operations in scope | 96 |
 | Called by the collector | 5 |
-| Not collected | 55, in 8 items |
-| Left out as irrelevant | 26 |
+| Not collected | 62, in 8 items |
+| Left out as irrelevant | 29 |
 
 ## What the collector reads
 
@@ -18,7 +18,7 @@ What the collector reads of the ClickHouse Cloud API, and what it leaves out, ch
 
 ### Service settings
 
-Each service as the Cloud API describes it: its IP access list, endpoints and private endpoint configuration, the JWT providers it trusts for sign-in, its ClickHouse server settings, its replica-aware routing, and its encryption key settings. The collector reads each configured service through SQL, as the database user the configuration names.
+Each service as the Cloud API describes it: its IP access list, endpoints and private endpoint configuration, the JWT providers it trusts for sign-in, its ClickHouse server settings, its replica-aware routing, its encryption key settings, and the warehouse it shares storage with, including the warehouse's release channel. The collector reads each configured service through SQL, as the database user the configuration names.
 
 - `instanceGetList` (GET /v1/organizations/{organizationId}/services)
 - `instanceGet` (GET /v1/organizations/{organizationId}/services/{serviceId})
@@ -30,6 +30,8 @@ Each service as the Cloud API describes it: its IP access list, endpoints and pr
 - `instancePrivateEndpointConfigGet` (GET /v1/organizations/{organizationId}/services/{serviceId}/privateEndpointConfig)
 - `replicaAwareRoutingGet` (GET /v1/organizations/{organizationId}/services/{serviceId}/replicaAwareRouting)
 - `instanceQueryEndpointGet` (GET /v1/organizations/{organizationId}/services/{serviceId}/serviceQueryEndpoint)
+- `warehouseGetList` (GET /v1/organizations/{organizationId}/warehouses)
+- `warehouseGet` (GET /v1/organizations/{organizationId}/warehouses/{warehouseId})
 
 ### Backups and snapshots
 
@@ -73,13 +75,14 @@ ClickPipes ingestion pipelines, their settings and source connections, reverse p
 
 ### Bring your own cloud
 
-Bring-your-own-cloud infrastructure: its details, private endpoint configuration, provisioning progress, tags, and the access the customer has authorized ClickHouse to it.
+Bring-your-own-cloud infrastructure: its details, private endpoint configuration, provisioning progress, tags, the access the customer has authorized ClickHouse to it, and the hostnames and ports each service in it can be reached on.
 
 - `organizationByocInfrastructureGet` (GET /v1/organizations/{organizationId}/byocInfrastructure/{byocInfrastructureId})
 - `organizationByocInfrastructureCustomerAuthorizedAccessGet` (GET /v1/organizations/{organizationId}/byocInfrastructure/{byocInfrastructureId}/customerAuthorizedAccess)
 - `organizationByocInfrastructurePrivateEndpointConfigGet` (GET /v1/organizations/{organizationId}/byocInfrastructure/{byocInfrastructureId}/privateEndpointConfig)
 - `organizationByocInfrastructureProgressGet` (GET /v1/organizations/{organizationId}/byocInfrastructure/{byocInfrastructureId}/progress)
 - `organizationByocInfrastructureTagsGet` (GET /v1/organizations/{organizationId}/byocInfrastructure/{byocInfrastructureId}/tags)
+- `instanceByocConnectionEndpointsGet` (GET /v1/organizations/{organizationId}/services/{serviceId}/byocConnectionEndpoints)
 
 ### Postgres services
 
@@ -88,10 +91,12 @@ The organization's Postgres services: their configuration, CA certificates, back
 - `postgresServiceGetList` (GET /v1/organizations/{organizationId}/postgres)
 - `postgresServiceGet` (GET /v1/organizations/{organizationId}/postgres/{postgresId})
 - `postgresServiceBackupGetList` (GET /v1/organizations/{organizationId}/postgres/{postgresId}/backups)
+- `postgresBlockingQueriesGetList` (GET /v1/organizations/{organizationId}/postgres/{postgresId}/blockingQueries)
 - `postgresServiceCertsGet` (GET /v1/organizations/{organizationId}/postgres/{postgresId}/caCertificates)
 - `postgresInstanceConfigGet` (GET /v1/organizations/{organizationId}/postgres/{postgresId}/config)
 - `postgresLogsGetList` (GET /v1/organizations/{organizationId}/postgres/{postgresId}/logs)
 - `postgresInstanceMetricsGet` (GET /v1/organizations/{organizationId}/postgres/{postgresId}/metrics)
+- `postgresPrivateEndpointGet` (GET /v1/organizations/{organizationId}/postgres/{postgresId}/privateEndpoint)
 - `slowQueryPatternsGetList` (GET /v1/organizations/{organizationId}/postgres/{postgresId}/slowQueryPatterns)
 - `slowQueryPatternGet` (GET /v1/organizations/{organizationId}/postgres/{postgresId}/slowQueryPatterns/{queryId})
 
@@ -101,6 +106,8 @@ The ClickStack observability product: its roles, sources, dashboards, alerts, sa
 
 - `clickStackListAlerts` (GET /v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts)
 - `clickStackGetAlert` (GET /v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts/{clickStackAlertId})
+- `clickStackListApps` (GET /v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps)
+- `clickStackGetApp` (GET /v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps/{clickStackAppId})
 - `clickStackListDashboards` (GET /v1/organizations/{organizationId}/services/{serviceId}/clickstack/dashboards)
 - `clickStackGetDashboard` (GET /v1/organizations/{organizationId}/services/{serviceId}/clickstack/dashboards/{clickStackDashboardId})
 - `clickStackListRoles` (GET /v1/organizations/{organizationId}/services/{serviceId}/clickstack/roles)
@@ -113,7 +120,7 @@ The ClickStack observability product: its roles, sources, dashboards, alerts, sa
 
 ## Left out as irrelevant
 
-- **Metrics, billing, quotas, notifications and capacity settings.** `creditBalancesGet`, `memberNotificationSettingsGetList`, `notificationTypesGetList`, `notificationGetList`, `postgresOrgPrometheusGet`, `postgresInstancePrometheusGet`, `organizationPublicPreviewsGetList`, `organizationPrometheusDiscoveryGet`, `organizationQuotasGetList`, `organizationQuotaGet`, `serviceProfilesList`, `instancePrometheusGet`, `scalingScheduleGet`, `upgradeWindowGet`, `usageCostGet`
+- **Metrics, billing, quotas, notifications and capacity settings.** `creditBalancesGet`, `inferenceUsageCostGet`, `memberNotificationSettingsGetList`, `notificationTypesGetList`, `notificationGetList`, `observabilityUsageCostGet`, `postgresOrgPrometheusGet`, `postgresInstancePrometheusGet`, `organizationPublicPreviewsGetList`, `organizationPrometheusDiscoveryGet`, `organizationQuotasGetList`, `organizationQuotaGet`, `organizationRegionsGetList`, `serviceProfilesList`, `instancePrometheusGet`, `scalingScheduleGet`, `upgradeWindowGet`, `usageCostGet`
 - **User-defined functions, which are code rather than access.** `udfList`, `udfGet`, `udfAttachmentList`, `udfAttachmentGet`, `udfVersionList`
 - **Detail of, or another view on, what the collector already reads.** `organizationGetList`, `invitationGet`, `openapiKeyGet`, `memberGet`, `organizationRoleGet`, `whoamiGet`
 
