@@ -46,7 +46,7 @@ Add every address the collector runs from to each service's IP access list, unde
 ```yaml
 collectors:
   clickhouse:
-    source: locktivity/epack-collector-clickhouse@^0.1
+    source: locktivity/epack-collector-clickhouse@^0.2
     config:
       organization_id: 8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b
       services:
