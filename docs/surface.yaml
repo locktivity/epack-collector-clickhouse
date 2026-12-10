@@ -2,9 +2,9 @@ vendor: ClickHouse Cloud
 spec:
   source: https://api.clickhouse.cloud/v1
   path: the OpenAPI document the API serves at its root
-  revision: info.version 1.0, fetched 2026-12-09 18:30 UTC
+  revision: info.version 1.0, fetched 2026-12-10 19:55 UTC
   url: https://api.clickhouse.cloud/v1
-  sha256: 956b9d96a23930b8ff07190a3158ca6443610c57a8bdb02c106f6541db571565
+  sha256: cae6405af7499bea71a52f42608d491d218c20825b15f70361001cbb36494e02
 scope:
   methods: [get]
 
