@@ -1,0 +1,17 @@
+{
+  "trust": {
+    "question": "Do they pass?",
+    "summary": "The organization's name and counts of console members, admins, invitations, and API keys, and of each service's access entries, users who can sign in with no password or from any address, and grants the grantee may pass on. No organization ID, service hosts, emails, key names, or database user names other than the collector's own.",
+    "access": ["control-plane:organization:view", "control-plane:organization:view-api-keys", "control-plane:organization:manage", "SHOW ACCESS ON *.*", "SELECT ON system.grants", "SELECT ON system.role_grants", "SELECT ON system.settings_profile_elements", "SELECT ON system.quota_limits"]
+  },
+  "audit": {
+    "question": "Where is the gap?",
+    "summary": "The organization's ID, each service's host, and the rows behind each count: member emails and console roles, invitations, API keys, and each service's database users, roles, grants, settings profiles, quotas, and row policies. The access-posture file gains its counts.",
+    "access": []
+  },
+  "internal": {
+    "question": "Who or what specifically?",
+    "summary": "The same as audit, with nothing added.",
+    "access": []
+  }
+}

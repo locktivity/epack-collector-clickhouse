@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## v0.2.7
+
+- The collector is built on epack v0.14.1 and Go 1.27.4. The test suite declares the check it softens as a waiver with a reason and an expiry date, and `make check` runs what CI runs.
+- The rows ClickHouse Cloud keeps for running each service, under each `cloud_managed` list, have their own definitions in the schema, whose fields are all `context`, so a change ClickHouse Cloud makes to its own users, roles, grants, settings profiles, quotas or row policies is not material. The organization's rows keep their topics and goals.
+- Each release attaches `epack-collector-clickhouse.manifest.json`, which the binary prints with `--describe`: every field the collector can write, with its label, summary, kind, topic and level, the vendor page that explains it where one does, and for each level the question it answers and the access it needs, from `docs/schema/levels.json`. The schema now gives every number and true-or-false value a kind and a topic, and most other fields too, with `context` for identifiers, timestamps and notes on the collection that no reviewer judges.
+
 ## v0.2.6
 
 - The console roles are read page by page, following `nextCursor`. The Cloud API now returns at most 250 roles a page, and through v0.2.5 the collector read only the first, so an organization with more roles got a short list with no gap.

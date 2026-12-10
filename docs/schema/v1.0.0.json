@@ -12,21 +12,27 @@
       "const": "1.0.0",
       "description": "The version of this schema.",
       "x-epack-label": "Schema version",
-      "x-epack-summary": "Identifies the output format version."
+      "x-epack-summary": "Identifies the output format version.",
+      "x-epack-kind": "identifier",
+      "x-epack-topic": "context"
     },
     "collected_at": {
       "type": "string",
       "format": "date-time",
       "description": "When the collector ran.",
       "x-epack-label": "Collected at",
-      "x-epack-summary": "When the collection ran."
+      "x-epack-summary": "When the collection ran.",
+      "x-epack-kind": "date",
+      "x-epack-topic": "context"
     },
     "collected_at_level": {
       "type": "string",
       "enum": ["trust", "audit", "internal"],
       "description": "The collection level the artifact was made at. audit adds the inventories to trust's counts, and internal adds nothing more.",
       "x-epack-label": "Collection level",
-      "x-epack-summary": "The detail level this artifact was collected at. It is trust, audit, or internal."
+      "x-epack-summary": "The detail level this artifact was collected at. It is trust, audit, or internal.",
+      "x-epack-kind": "enum",
+      "x-epack-topic": "context"
     },
     "organization": {
       "type": "object",
@@ -41,29 +47,41 @@
           "description": "The organization's ID. Left out below the audit level.",
           "x-epack-label": "Organization ID",
           "x-epack-summary": "The organization's ID.",
-          "x-epack-level": "audit"
+          "x-epack-level": "audit",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context"
         },
         "name": {
           "type": "string",
           "description": "The organization's name.",
           "x-epack-label": "Organization name",
-          "x-epack-summary": "The organization's name."
+          "x-epack-summary": "The organization's name.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context"
         },
         "created_at": {
           "type": ["string", "null"],
           "format": "date-time",
           "description": "When the organization was created. Null when the API does not say.",
           "x-epack-label": "Organization created",
-          "x-epack-summary": "When the organization was created."
+          "x-epack-summary": "When the organization was created.",
+          "x-epack-kind": "date",
+          "x-epack-topic": "context"
         },
         "sso_enabled": {
           "type": ["boolean", "null"],
           "description": "Whether members sign in with SAML SSO. Always null, with a gap: ClickHouse Cloud has no API that reports it.",
           "x-epack-label": "SAML SSO",
           "x-epack-summary": "Whether members sign in with SAML SSO. ClickHouse Cloud has no API that reports it, so it is always empty.",
-          "x-epack-method": "ClickHouse Cloud has no API for SAML SSO, so the value is always null."
+          "x-epack-method": "ClickHouse Cloud has no API for SAML SSO, so the value is always null.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/guides/security/cloud-access-management/manage-cloud-users",
+          "x-epack-on": "Enabled",
+          "x-epack-off": "Disabled"
         }
-      }
+      },
+      "x-epack-topic": "context"
     },
     "members": {
       "type": "object",
@@ -80,7 +98,10 @@
           "x-epack-label": "Members",
           "x-epack-summary": "Members of the organization.",
           "x-epack-method": "Counts the members in the Cloud API's list of organization members.",
-          "x-epack-rollup": {"rows": "inventory", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/guides/security/cloud-access-management/manage-cloud-users"
         },
         "admin_count": {
           "type": "integer",
@@ -89,7 +110,10 @@
           "x-epack-label": "Admins",
           "x-epack-summary": "Members who hold the Admin role.",
           "x-epack-method": "Counts the listed members who hold the system Admin role.",
-          "x-epack-rollup": {"rows": "inventory", "where": "/admin", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "where": "/admin", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/reference/security/console-roles"
         },
         "mfa_enabled_count": {
           "type": ["integer", "null"],
@@ -97,7 +121,10 @@
           "description": "Members who sign in with MFA. Always null, with a gap: ClickHouse Cloud has no API that reports it.",
           "x-epack-label": "Members with MFA",
           "x-epack-summary": "Members who sign in with MFA. ClickHouse Cloud has no API that reports it, so it is always empty.",
-          "x-epack-method": "ClickHouse Cloud has no API for a member's MFA, so the value is always null."
+          "x-epack-method": "ClickHouse Cloud has no API for a member's MFA, so the value is always null.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/guides/security/cloud-access-management/manage-cloud-users"
         },
         "inventory": {
           "type": "array",
@@ -114,32 +141,50 @@
                 "type": "string",
                 "description": "The member's email address.",
                 "x-epack-label": "Email",
-                "x-epack-summary": "The member's email address."
+                "x-epack-summary": "The member's email address.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/guides/security/cloud-access-management/manage-cloud-users",
+                "x-epack-personal": true
               },
               "roles": {
                 "type": "array",
                 "description": "The console roles assigned to the member.",
                 "x-epack-label": "Console roles",
                 "x-epack-summary": "The console roles assigned to the member.",
-                "items": {"$ref": "#/$defs/role_ref"}
+                "items": {"$ref": "#/$defs/role_ref"},
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/reference/security/console-roles"
               },
               "admin": {
                 "type": "boolean",
                 "description": "Whether the member holds the Admin role.",
                 "x-epack-label": "Admin",
-                "x-epack-summary": "Whether the member holds the Admin role."
+                "x-epack-summary": "Whether the member holds the Admin role.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/reference/security/console-roles",
+                "x-epack-on": "Admin",
+                "x-epack-off": "Not admin"
               },
               "joined_at": {
                 "type": ["string", "null"],
                 "format": "date-time",
                 "description": "When the member joined the organization. Null when the API does not say.",
                 "x-epack-label": "Joined",
-                "x-epack-summary": "When the member joined the organization."
+                "x-epack-summary": "When the member joined the organization.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/guides/security/cloud-access-management/manage-cloud-users"
               }
             }
-          }
+          },
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/guides/security/cloud-access-management/manage-cloud-users"
         }
-      }
+      },
+      "x-epack-topic": "identity_access",
+      "x-epack-source": "https://clickhouse.com/docs/products/cloud/guides/security/cloud-access-management/manage-cloud-users"
     },
     "invitations": {
       "type": "object",
@@ -156,7 +201,10 @@
           "x-epack-label": "Invitations",
           "x-epack-summary": "Invitations that have not been accepted.",
           "x-epack-method": "Counts the invitations in the Cloud API's list of invitations.",
-          "x-epack-rollup": {"rows": "inventory", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/guides/security/cloud-access-management/manage-cloud-users"
         },
         "pending_count": {
           "type": "integer",
@@ -165,7 +213,10 @@
           "x-epack-label": "Pending invitations",
           "x-epack-summary": "Invitations that have not been accepted and have not expired.",
           "x-epack-method": "Counts the listed invitations whose expireAt is later than the time of the run.",
-          "x-epack-rollup": {"rows": "inventory", "where": "/expired", "equals": false, "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "where": "/expired", "equals": false, "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/guides/security/cloud-access-management/manage-cloud-users"
         },
         "expired_count": {
           "type": "integer",
@@ -174,7 +225,10 @@
           "x-epack-label": "Expired invitations",
           "x-epack-summary": "Invitations that expired before anyone accepted them.",
           "x-epack-method": "Counts the listed invitations whose expireAt is at or before the time of the run.",
-          "x-epack-rollup": {"rows": "inventory", "where": "/expired", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "where": "/expired", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/guides/security/cloud-access-management/manage-cloud-users"
         },
         "inventory": {
           "type": "array",
@@ -191,39 +245,60 @@
                 "type": "string",
                 "description": "The address the invitation was sent to.",
                 "x-epack-label": "Email",
-                "x-epack-summary": "The address the invitation was sent to."
+                "x-epack-summary": "The address the invitation was sent to.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/guides/security/cloud-access-management/manage-cloud-users",
+                "x-epack-personal": true
               },
               "roles": {
                 "type": "array",
                 "description": "The console roles the invitation assigns.",
                 "x-epack-label": "Console roles",
                 "x-epack-summary": "The console roles the invitation assigns.",
-                "items": {"$ref": "#/$defs/role_ref"}
+                "items": {"$ref": "#/$defs/role_ref"},
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/reference/security/console-roles"
               },
               "created_at": {
                 "type": ["string", "null"],
                 "format": "date-time",
                 "description": "When the invitation was sent. Null when the API does not say.",
                 "x-epack-label": "Sent",
-                "x-epack-summary": "When the invitation was sent."
+                "x-epack-summary": "When the invitation was sent.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/guides/security/cloud-access-management/manage-cloud-users"
               },
               "expires_at": {
                 "type": "string",
                 "format": "date-time",
                 "description": "When the invitation expires.",
                 "x-epack-label": "Expires",
-                "x-epack-summary": "When the invitation expires."
+                "x-epack-summary": "When the invitation expires.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/guides/security/cloud-access-management/manage-cloud-users"
               },
               "expired": {
                 "type": "boolean",
                 "description": "Whether the invitation had expired when the collector ran.",
                 "x-epack-label": "Expired",
-                "x-epack-summary": "Whether the invitation had expired when the collection ran."
+                "x-epack-summary": "Whether the invitation had expired when the collection ran.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/guides/security/cloud-access-management/manage-cloud-users",
+                "x-epack-on": "Expired",
+                "x-epack-off": "Pending"
               }
             }
-          }
+          },
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/guides/security/cloud-access-management/manage-cloud-users"
         }
-      }
+      },
+      "x-epack-topic": "identity_access",
+      "x-epack-source": "https://clickhouse.com/docs/products/cloud/guides/security/cloud-access-management/manage-cloud-users"
     },
     "api_keys": {
       "type": "object",
@@ -247,7 +322,10 @@
           "x-epack-label": "API keys",
           "x-epack-summary": "API keys, enabled or not.",
           "x-epack-method": "Counts the keys in the Cloud API's list of API keys, every page included.",
-          "x-epack-rollup": {"rows": "inventory", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/features/admin-features/api/openapi"
         },
         "enabled_count": {
           "type": "integer",
@@ -256,7 +334,10 @@
           "x-epack-label": "Enabled API keys",
           "x-epack-summary": "API keys that are enabled.",
           "x-epack-method": "Counts the listed keys whose state is enabled.",
-          "x-epack-rollup": {"rows": "inventory", "where": "/state", "equals": "enabled", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "where": "/state", "equals": "enabled", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/features/admin-features/api/openapi"
         },
         "admin_count": {
           "type": "integer",
@@ -265,7 +346,10 @@
           "x-epack-label": "Admin API keys",
           "x-epack-summary": "API keys that hold the Admin role, enabled or not.",
           "x-epack-method": "Counts the listed keys that hold the system Admin role.",
-          "x-epack-rollup": {"rows": "inventory", "where": "/admin", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "where": "/admin", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/features/admin-features/api/openapi"
         },
         "never_expires_count": {
           "type": "integer",
@@ -273,9 +357,12 @@
           "description": "API keys with no expiry date, enabled or not.",
           "x-epack-label": "API keys without expiry",
           "x-epack-summary": "API keys with no expiry date, enabled or not.",
-          "x-epack-goal": "lower",
+          "x-epack-goal": "zero",
           "x-epack-method": "Counts the listed keys that have no expireAt.",
-          "x-epack-rollup": {"rows": "inventory", "where": "/never_expires", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "where": "/never_expires", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/features/admin-features/api/openapi"
         },
         "any_address_count": {
           "type": "integer",
@@ -283,9 +370,12 @@
           "description": "API keys whose IP access list admits any address, enabled or not.",
           "x-epack-label": "API keys usable from any address",
           "x-epack-summary": "API keys whose IP access list admits any address, enabled or not.",
-          "x-epack-goal": "lower",
+          "x-epack-goal": "zero",
           "x-epack-method": "Counts the listed keys whose ipAccessList has a 0.0.0.0/0 entry.",
-          "x-epack-rollup": {"rows": "inventory", "where": "/any_address", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "where": "/any_address", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "network_security",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/features/admin-features/api/openapi"
         },
         "never_used_count": {
           "type": "integer",
@@ -293,9 +383,12 @@
           "description": "API keys that have never been used, enabled or not.",
           "x-epack-label": "Unused API keys",
           "x-epack-summary": "API keys that have never been used, enabled or not.",
-          "x-epack-goal": "lower",
+          "x-epack-goal": "zero",
           "x-epack-method": "Counts the listed keys that have no usedAt.",
-          "x-epack-rollup": {"rows": "inventory", "where": "/never_used", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "where": "/never_used", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/features/admin-features/api/openapi"
         },
         "inventory": {
           "type": "array",
@@ -324,81 +417,124 @@
                 "type": "string",
                 "description": "The key's name.",
                 "x-epack-label": "Key name",
-                "x-epack-summary": "The key's name."
+                "x-epack-summary": "The key's name.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/features/admin-features/api/openapi"
               },
               "state": {
                 "type": "string",
                 "enum": ["enabled", "disabled"],
                 "description": "Whether the key is enabled.",
                 "x-epack-label": "State",
-                "x-epack-summary": "Whether the key is enabled or disabled."
+                "x-epack-summary": "Whether the key is enabled or disabled.",
+                "x-epack-kind": "enum",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/features/admin-features/api/openapi"
               },
               "roles": {
                 "type": "array",
                 "description": "The console roles assigned to the key.",
                 "x-epack-label": "Console roles",
                 "x-epack-summary": "The console roles assigned to the key.",
-                "items": {"$ref": "#/$defs/role_ref"}
+                "items": {"$ref": "#/$defs/role_ref"},
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/reference/security/console-roles"
               },
               "admin": {
                 "type": "boolean",
                 "description": "Whether the key holds the Admin role.",
                 "x-epack-label": "Admin",
-                "x-epack-summary": "Whether the key holds the Admin role."
+                "x-epack-summary": "Whether the key holds the Admin role.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/reference/security/console-roles",
+                "x-epack-on": "Admin",
+                "x-epack-off": "Not admin"
               },
               "created_at": {
                 "type": ["string", "null"],
                 "format": "date-time",
                 "description": "When the key was created. Null when the API does not say.",
                 "x-epack-label": "Created",
-                "x-epack-summary": "When the key was created."
+                "x-epack-summary": "When the key was created.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/features/admin-features/api/openapi"
               },
               "expires_at": {
                 "type": ["string", "null"],
                 "format": "date-time",
                 "description": "When the key expires. Null when it never expires.",
                 "x-epack-label": "Expires",
-                "x-epack-summary": "When the key expires. Empty when it never expires."
+                "x-epack-summary": "When the key expires. Empty when it never expires.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/features/admin-features/api/openapi"
               },
               "never_expires": {
                 "type": "boolean",
                 "description": "Whether the key has no expiry date.",
                 "x-epack-label": "Never expires",
                 "x-epack-summary": "Whether the key has no expiry date.",
-                "x-epack-goal": false
+                "x-epack-goal": false,
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/features/admin-features/api/openapi",
+                "x-epack-on": "Never expires",
+                "x-epack-off": "Expires"
               },
               "ip_access_list": {
                 "type": "array",
                 "description": "The addresses and ranges the key may be used from. 0.0.0.0/0 admits any address.",
                 "x-epack-label": "IP access list",
                 "x-epack-summary": "The addresses and ranges the key may be used from. 0.0.0.0/0 admits any address.",
-                "items": {"type": "string"}
+                "items": {"type": "string", "x-epack-kind": "identifier"},
+                "x-epack-topic": "network_security",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/features/admin-features/api/openapi"
               },
               "any_address": {
                 "type": "boolean",
                 "description": "Whether the key's IP access list holds 0.0.0.0/0.",
                 "x-epack-label": "Any address",
                 "x-epack-summary": "Whether the key's IP access list holds 0.0.0.0/0, which admits any address.",
-                "x-epack-goal": false
+                "x-epack-goal": false,
+                "x-epack-kind": "status",
+                "x-epack-topic": "network_security",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/features/admin-features/api/openapi",
+                "x-epack-on": "Any address",
+                "x-epack-off": "Limited"
               },
               "last_used_at": {
                 "type": ["string", "null"],
                 "format": "date-time",
                 "description": "When the key was last used, to the minute. Null when it has never been used.",
                 "x-epack-label": "Last used",
-                "x-epack-summary": "When the key was last used, to the minute. Empty when it has never been used."
+                "x-epack-summary": "When the key was last used, to the minute. Empty when it has never been used.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/features/admin-features/api/openapi"
               },
               "never_used": {
                 "type": "boolean",
                 "description": "Whether the key has never been used.",
                 "x-epack-label": "Never used",
                 "x-epack-summary": "Whether the key has never been used.",
-                "x-epack-goal": false
+                "x-epack-goal": false,
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/features/admin-features/api/openapi",
+                "x-epack-on": "Never used",
+                "x-epack-off": "Used"
               }
             }
-          }
+          },
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/features/admin-features/api/openapi"
         }
-      }
+      },
+      "x-epack-topic": "identity_access",
+      "x-epack-source": "https://clickhouse.com/docs/products/cloud/features/admin-features/api/openapi"
     },
     "console_roles": {
       "type": "object",
@@ -415,7 +551,10 @@
           "x-epack-label": "Console roles",
           "x-epack-summary": "Console roles, system and custom.",
           "x-epack-method": "Counts the roles in the Cloud API's list of console roles.",
-          "x-epack-rollup": {"rows": "inventory", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/reference/security/console-roles"
         },
         "custom_count": {
           "type": "integer",
@@ -424,7 +563,10 @@
           "x-epack-label": "Custom console roles",
           "x-epack-summary": "Console roles the organization made.",
           "x-epack-method": "Counts the listed roles whose type is custom.",
-          "x-epack-rollup": {"rows": "inventory", "where": "/type", "equals": "custom", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "where": "/type", "equals": "custom", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/reference/security/console-roles"
         },
         "inventory": {
           "type": "array",
@@ -441,28 +583,40 @@
                 "type": "string",
                 "description": "The role's name.",
                 "x-epack-label": "Role",
-                "x-epack-summary": "The role's name."
+                "x-epack-summary": "The role's name.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/reference/security/console-roles"
               },
               "type": {
                 "type": "string",
                 "enum": ["system", "custom"],
                 "description": "system or custom.",
                 "x-epack-label": "Role type",
-                "x-epack-summary": "system for a role ClickHouse Cloud defines, custom for one the organization made."
+                "x-epack-summary": "system for a role ClickHouse Cloud defines, custom for one the organization made.",
+                "x-epack-kind": "enum",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/reference/security/console-roles"
               },
               "member_count": {
                 "type": "integer",
                 "minimum": 0,
                 "description": "Members who hold the role.",
                 "x-epack-label": "Members",
-                "x-epack-summary": "Members who hold the role."
+                "x-epack-summary": "Members who hold the role.",
+                "x-epack-kind": "count",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/reference/security/console-roles"
               },
               "api_key_count": {
                 "type": "integer",
                 "minimum": 0,
                 "description": "API keys that hold the role.",
                 "x-epack-label": "API keys",
-                "x-epack-summary": "API keys that hold the role."
+                "x-epack-summary": "API keys that hold the role.",
+                "x-epack-kind": "count",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/reference/security/console-roles"
               },
               "policies": {
                 "type": "array",
@@ -478,21 +632,28 @@
                       "type": "string",
                       "description": "ALLOW or DENY.",
                       "x-epack-label": "Effect",
-                      "x-epack-summary": "ALLOW or DENY."
+                      "x-epack-summary": "ALLOW or DENY.",
+                      "x-epack-kind": "enum",
+                      "x-epack-topic": "identity_access",
+                      "x-epack-source": "https://clickhouse.com/docs/products/cloud/reference/security/console-roles"
                     },
                     "permissions": {
                       "type": "array",
                       "description": "The permissions the policy allows or denies, such as control-plane:organization:view.",
                       "x-epack-label": "Permissions",
                       "x-epack-summary": "The permissions the policy allows or denies, such as control-plane:organization:view.",
-                      "items": {"type": "string"}
+                      "items": {"type": "string", "x-epack-kind": "identifier"},
+                      "x-epack-topic": "identity_access",
+                      "x-epack-source": "https://clickhouse.com/docs/products/cloud/reference/security/console-roles"
                     },
                     "resources": {
                       "type": "array",
                       "description": "What the permissions apply to, such as organization/<id> or instance/*.",
                       "x-epack-label": "Resources",
                       "x-epack-summary": "What the permissions apply to, such as organization/<id> or instance/*.",
-                      "items": {"type": "string"}
+                      "items": {"type": "string", "x-epack-kind": "identifier"},
+                      "x-epack-topic": "identity_access",
+                      "x-epack-source": "https://clickhouse.com/docs/products/cloud/reference/security/console-roles"
                     },
                     "tags": {
                       "type": "object",
@@ -507,7 +668,8 @@
                           "description": "The policy's tags.roleV2. sql-console-readonly means read-only SQL console access to the service's databases, and sql-console-admin means admin access. Null when the policy has no such tag.",
                           "x-epack-label": "SQL console access",
                           "x-epack-summary": "sql-console-readonly for read-only SQL console access to the databases, or sql-console-admin for admin access. Empty when the policy has no such tag.",
-                          "x-epack-method": "Copies the policy's tags.roleV2 from the Cloud API's list of roles."
+                          "x-epack-method": "Copies the policy's tags.roleV2 from the Cloud API's list of roles.",
+                          "x-epack-kind": "identifier"
                         },
                         "grants": {
                           "type": ["array", "null"],
@@ -520,19 +682,26 @@
                       }
                     }
                   }
-                }
+                },
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://clickhouse.com/docs/products/cloud/reference/security/console-roles"
               }
             }
-          }
+          },
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/reference/security/console-roles"
         }
-      }
+      },
+      "x-epack-topic": "identity_access",
+      "x-epack-source": "https://clickhouse.com/docs/products/cloud/reference/security/console-roles"
     },
     "services": {
       "type": "array",
       "description": "One entry for each service the configuration lists, in its order. An empty list means the configuration lists no services, not that the organization has none.",
       "x-epack-label": "Services",
       "x-epack-summary": "One entry for each service the collector was set up to read. Empty when the setup lists no services.",
-      "items": {"$ref": "#/$defs/service"}
+      "items": {"$ref": "#/$defs/service"},
+      "x-epack-topic": "identity_access"
     }
   },
   "$defs": {
@@ -545,14 +714,20 @@
           "type": "string",
           "description": "The role's name, such as Admin or a custom role's name.",
           "x-epack-label": "Role",
-          "x-epack-summary": "The role's name, such as Admin or a custom role's name."
+          "x-epack-summary": "The role's name, such as Admin or a custom role's name.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/reference/security/console-roles"
         },
         "type": {
           "type": "string",
           "enum": ["system", "custom"],
           "description": "system for a role ClickHouse Cloud defines, custom for one the organization made.",
           "x-epack-label": "Role type",
-          "x-epack-summary": "system for a role ClickHouse Cloud defines, custom for one the organization made."
+          "x-epack-summary": "system for a role ClickHouse Cloud defines, custom for one the organization made.",
+          "x-epack-kind": "enum",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/products/cloud/reference/security/console-roles"
         }
       }
     },
@@ -576,13 +751,19 @@
           "type": "string",
           "description": "The user's name.",
           "x-epack-label": "User",
-          "x-epack-summary": "The user's name."
+          "x-epack-summary": "The user's name.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
         },
         "storage": {
           "type": "string",
           "description": "Where the server keeps the user, such as replicated or users_xml.",
           "x-epack-label": "Storage",
-          "x-epack-summary": "Where the server keeps the user, such as replicated or users_xml."
+          "x-epack-summary": "Where the server keeps the user, such as replicated or users_xml.",
+          "x-epack-kind": "enum",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
         },
         "auth_methods": {
           "type": "array",
@@ -598,72 +779,254 @@
                 "type": "string",
                 "description": "The sign-in method, as system.users names it, such as sha256_password, ssh_key, or no_password.",
                 "x-epack-label": "Sign-in method",
-                "x-epack-summary": "The sign-in method, such as sha256_password, ssh_key, or no_password."
+                "x-epack-summary": "The sign-in method, such as sha256_password, ssh_key, or no_password.",
+                "x-epack-kind": "enum",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
               },
               "valid_until": {
                 "type": ["string", "null"],
                 "format": "date-time",
                 "description": "When the method stops working, in UTC. Null when it never expires.",
                 "x-epack-label": "Valid until",
-                "x-epack-summary": "When the method stops working, in UTC. Empty when it never expires."
+                "x-epack-summary": "When the method stops working, in UTC. Empty when it never expires.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
               },
               "second_factor": {
                 "type": ["string", "null"],
                 "description": "The second factor the method also asks for, such as one_time_password. Null when it asks for none.",
                 "x-epack-label": "Second factor",
-                "x-epack-summary": "The second factor the method also asks for, such as one_time_password. Empty when it asks for none."
+                "x-epack-summary": "The second factor the method also asks for, such as one_time_password. Empty when it asks for none.",
+                "x-epack-kind": "enum",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
               }
             }
-          }
+          },
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
         },
         "no_password": {
           "type": "boolean",
           "description": "Whether one of the user's sign-in methods is no_password and has no valid_until or one later than collected_at, so anyone who reaches the service can sign in as the user.",
           "x-epack-label": "No password",
           "x-epack-summary": "Whether the user can sign in with no password, so anyone who reaches the service can sign in as the user. A no_password method past its valid until time does not count.",
-          "x-epack-goal": false
+          "x-epack-goal": false,
+          "x-epack-kind": "status",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users",
+          "x-epack-on": "No password",
+          "x-epack-off": "Password"
         },
         "plaintext_password": {
           "type": "boolean",
           "description": "Whether one of the user's sign-in methods keeps its password in plain text.",
           "x-epack-label": "Plain text password",
           "x-epack-summary": "Whether one of the user's sign-in methods keeps its password in plain text.",
-          "x-epack-goal": false
+          "x-epack-goal": false,
+          "x-epack-kind": "status",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users",
+          "x-epack-on": "Plain text",
+          "x-epack-off": "Hashed"
         },
         "host_ip": {
           "type": "array",
           "description": "The addresses and ranges the user may connect from. ::/0 means any address.",
           "x-epack-label": "Allowed addresses",
           "x-epack-summary": "The addresses and ranges the user may connect from. ::/0 means any address.",
-          "items": {"type": "string"}
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "network_security",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
         },
         "host_names": {
           "type": "array",
           "description": "The host names the user may connect from.",
           "x-epack-label": "Allowed host names",
           "x-epack-summary": "The host names the user may connect from.",
-          "items": {"type": "string"}
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "network_security",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
         },
         "host_names_regexp": {
           "type": "array",
           "description": "Regular expressions for the host names the user may connect from.",
           "x-epack-label": "Allowed host name expressions",
           "x-epack-summary": "Regular expressions for the host names the user may connect from.",
-          "items": {"type": "string"}
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "network_security",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
         },
         "host_names_like": {
           "type": "array",
           "description": "LIKE patterns for the host names the user may connect from.",
           "x-epack-label": "Allowed host name patterns",
           "x-epack-summary": "LIKE patterns for the host names the user may connect from.",
-          "items": {"type": "string"}
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "network_security",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
         },
         "any_host": {
           "type": "boolean",
           "description": "Whether the user may connect from any address.",
           "x-epack-label": "Any address",
           "x-epack-summary": "Whether the user may connect from any address.",
-          "x-epack-goal": false
+          "x-epack-goal": false,
+          "x-epack-kind": "status",
+          "x-epack-topic": "network_security",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users",
+          "x-epack-on": "Any address",
+          "x-epack-off": "Limited"
+        }
+      }
+    },
+        "database_user_cloud_managed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "storage",
+        "auth_methods",
+        "no_password",
+        "plaintext_password",
+        "host_ip",
+        "host_names",
+        "host_names_regexp",
+        "host_names_like",
+        "any_host"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The user's name.",
+          "x-epack-label": "User",
+          "x-epack-summary": "The user's name.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
+        },
+        "storage": {
+          "type": "string",
+          "description": "Where the server keeps the user, such as replicated or users_xml.",
+          "x-epack-label": "Storage",
+          "x-epack-summary": "Where the server keeps the user, such as replicated or users_xml.",
+          "x-epack-kind": "enum",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
+        },
+        "auth_methods": {
+          "type": "array",
+          "description": "Each way the user can sign in. Any one of them is enough.",
+          "x-epack-label": "Sign-in methods",
+          "x-epack-summary": "Each way the user can sign in. Any one of them is enough.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "valid_until", "second_factor"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "The sign-in method, as system.users names it, such as sha256_password, ssh_key, or no_password.",
+                "x-epack-label": "Sign-in method",
+                "x-epack-summary": "The sign-in method, such as sha256_password, ssh_key, or no_password.",
+                "x-epack-kind": "enum",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
+              },
+              "valid_until": {
+                "type": ["string", "null"],
+                "format": "date-time",
+                "description": "When the method stops working, in UTC. Null when it never expires.",
+                "x-epack-label": "Valid until",
+                "x-epack-summary": "When the method stops working, in UTC. Empty when it never expires.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
+              },
+              "second_factor": {
+                "type": ["string", "null"],
+                "description": "The second factor the method also asks for, such as one_time_password. Null when it asks for none.",
+                "x-epack-label": "Second factor",
+                "x-epack-summary": "The second factor the method also asks for, such as one_time_password. Empty when it asks for none.",
+                "x-epack-kind": "enum",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
+              }
+            }
+          },
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
+        },
+        "no_password": {
+          "type": "boolean",
+          "description": "Whether one of the user's sign-in methods is no_password and has no valid_until or one later than collected_at, so anyone who reaches the service can sign in as the user.",
+          "x-epack-label": "No password",
+          "x-epack-summary": "Whether the user can sign in with no password, so anyone who reaches the service can sign in as the user. A no_password method past its valid until time does not count.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users",
+          "x-epack-on": "No password",
+          "x-epack-off": "Password"
+        },
+        "plaintext_password": {
+          "type": "boolean",
+          "description": "Whether one of the user's sign-in methods keeps its password in plain text.",
+          "x-epack-label": "Plain text password",
+          "x-epack-summary": "Whether one of the user's sign-in methods keeps its password in plain text.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users",
+          "x-epack-on": "Plain text",
+          "x-epack-off": "Hashed"
+        },
+        "host_ip": {
+          "type": "array",
+          "description": "The addresses and ranges the user may connect from. ::/0 means any address.",
+          "x-epack-label": "Allowed addresses",
+          "x-epack-summary": "The addresses and ranges the user may connect from. ::/0 means any address.",
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
+        },
+        "host_names": {
+          "type": "array",
+          "description": "The host names the user may connect from.",
+          "x-epack-label": "Allowed host names",
+          "x-epack-summary": "The host names the user may connect from.",
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
+        },
+        "host_names_regexp": {
+          "type": "array",
+          "description": "Regular expressions for the host names the user may connect from.",
+          "x-epack-label": "Allowed host name expressions",
+          "x-epack-summary": "Regular expressions for the host names the user may connect from.",
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
+        },
+        "host_names_like": {
+          "type": "array",
+          "description": "LIKE patterns for the host names the user may connect from.",
+          "x-epack-label": "Allowed host name patterns",
+          "x-epack-summary": "LIKE patterns for the host names the user may connect from.",
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
+        },
+        "any_host": {
+          "type": "boolean",
+          "description": "Whether the user may connect from any address.",
+          "x-epack-label": "Any address",
+          "x-epack-summary": "Whether the user may connect from any address.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users",
+          "x-epack-on": "Any address",
+          "x-epack-off": "Limited"
         }
       }
     },
@@ -676,13 +1039,44 @@
           "type": "string",
           "description": "The role's name.",
           "x-epack-label": "Role",
-          "x-epack-summary": "The role's name."
+          "x-epack-summary": "The role's name.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/roles"
         },
         "storage": {
           "type": "string",
           "description": "Where the server keeps the role.",
           "x-epack-label": "Storage",
-          "x-epack-summary": "Where the server keeps the role."
+          "x-epack-summary": "Where the server keeps the role.",
+          "x-epack-kind": "enum",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/roles"
+        }
+      }
+    },
+        "database_role_cloud_managed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "storage"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The role's name.",
+          "x-epack-label": "Role",
+          "x-epack-summary": "The role's name.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/roles"
+        },
+        "storage": {
+          "type": "string",
+          "description": "Where the server keeps the role.",
+          "x-epack-label": "Storage",
+          "x-epack-summary": "Where the server keeps the role.",
+          "x-epack-kind": "enum",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/roles"
         }
       }
     },
@@ -695,31 +1089,106 @@
           "type": ["string", "null"],
           "description": "The user the role is granted to. Null when it is granted to a role.",
           "x-epack-label": "Grantee user",
-          "x-epack-summary": "The user the role is granted to. Empty when it is granted to a role."
+          "x-epack-summary": "The user the role is granted to. Empty when it is granted to a role.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/role_grants"
         },
         "role_name": {
           "type": ["string", "null"],
           "description": "The role the role is granted to. Null when it is granted to a user.",
           "x-epack-label": "Grantee role",
-          "x-epack-summary": "The role the role is granted to. Empty when it is granted to a user."
+          "x-epack-summary": "The role the role is granted to. Empty when it is granted to a user.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/role_grants"
         },
         "granted_role_name": {
           "type": "string",
           "description": "The role granted.",
           "x-epack-label": "Granted role",
-          "x-epack-summary": "The role granted."
+          "x-epack-summary": "The role granted.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/role_grants"
         },
         "granted_role_is_default": {
           "type": "boolean",
           "description": "Whether the role is active when the grantee signs in.",
           "x-epack-label": "Active at sign-in",
-          "x-epack-summary": "Whether the role is active when the grantee signs in."
+          "x-epack-summary": "Whether the role is active when the grantee signs in.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/role_grants",
+          "x-epack-on": "Active",
+          "x-epack-off": "Not active"
         },
         "with_admin_option": {
           "type": "boolean",
           "description": "Whether the grantee may grant the role to others.",
           "x-epack-label": "Admin option",
-          "x-epack-summary": "Whether the grantee may grant the role to others."
+          "x-epack-summary": "Whether the grantee may grant the role to others.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/role_grants",
+          "x-epack-on": "Can grant",
+          "x-epack-off": "Cannot grant"
+        }
+      }
+    },
+        "role_grant_cloud_managed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["user_name", "role_name", "granted_role_name", "granted_role_is_default", "with_admin_option"],
+      "properties": {
+        "user_name": {
+          "type": ["string", "null"],
+          "description": "The user the role is granted to. Null when it is granted to a role.",
+          "x-epack-label": "Grantee user",
+          "x-epack-summary": "The user the role is granted to. Empty when it is granted to a role.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/role_grants"
+        },
+        "role_name": {
+          "type": ["string", "null"],
+          "description": "The role the role is granted to. Null when it is granted to a user.",
+          "x-epack-label": "Grantee role",
+          "x-epack-summary": "The role the role is granted to. Empty when it is granted to a user.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/role_grants"
+        },
+        "granted_role_name": {
+          "type": "string",
+          "description": "The role granted.",
+          "x-epack-label": "Granted role",
+          "x-epack-summary": "The role granted.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/role_grants"
+        },
+        "granted_role_is_default": {
+          "type": "boolean",
+          "description": "Whether the role is active when the grantee signs in.",
+          "x-epack-label": "Active at sign-in",
+          "x-epack-summary": "Whether the role is active when the grantee signs in.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/role_grants",
+          "x-epack-on": "Active",
+          "x-epack-off": "Not active"
+        },
+        "with_admin_option": {
+          "type": "boolean",
+          "description": "Whether the grantee may grant the role to others.",
+          "x-epack-label": "Admin option",
+          "x-epack-summary": "Whether the grantee may grant the role to others.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/role_grants",
+          "x-epack-on": "Can grant",
+          "x-epack-off": "Cannot grant"
         }
       }
     },
@@ -743,44 +1212,64 @@
           "type": ["string", "null"],
           "description": "The user the privilege is granted to. Null when it is granted to a role.",
           "x-epack-label": "Grantee user",
-          "x-epack-summary": "The user the privilege is granted to. Empty when it is granted to a role."
+          "x-epack-summary": "The user the privilege is granted to. Empty when it is granted to a role.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants"
         },
         "role_name": {
           "type": ["string", "null"],
           "description": "The role the privilege is granted to. Null when it is granted to a user.",
           "x-epack-label": "Grantee role",
-          "x-epack-summary": "The role the privilege is granted to. Empty when it is granted to a user."
+          "x-epack-summary": "The role the privilege is granted to. Empty when it is granted to a user.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants"
         },
         "access_type": {
           "type": "string",
           "description": "The privilege, such as SELECT or CREATE USER.",
           "x-epack-label": "Privilege",
-          "x-epack-summary": "The privilege, such as SELECT or CREATE USER."
+          "x-epack-summary": "The privilege, such as SELECT or CREATE USER.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants"
         },
         "access_object": {
           "type": ["string", "null"],
           "description": "The source of a READ or WRITE grant, such as S3, or the user of a SET DEFINER grant. It is an empty string for every source or user, and for any other privilege. Null when the server runs a ClickHouse version older than 25.8, which has no access_object column.",
           "x-epack-label": "Source or user",
           "x-epack-summary": "The source a READ or WRITE privilege covers, such as S3, or the user a SET DEFINER privilege covers. It is blank for every source or user, and empty when the service runs ClickHouse older than 25.8.",
-          "x-epack-method": "Copies system.grants.access_object, which ClickHouse has from version 25.8."
+          "x-epack-method": "Copies system.grants.access_object, which ClickHouse has from version 25.8.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "identity_access"
         },
         "database": {
           "type": ["string", "null"],
           "description": "The database it applies to. Null for every database.",
           "x-epack-label": "Database",
-          "x-epack-summary": "The database the privilege applies to. Empty for every database."
+          "x-epack-summary": "The database the privilege applies to. Empty for every database.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants"
         },
         "table": {
           "type": ["string", "null"],
           "description": "The table it applies to. Null for every table.",
           "x-epack-label": "Table",
-          "x-epack-summary": "The table the privilege applies to. Empty for every table."
+          "x-epack-summary": "The table the privilege applies to. Empty for every table.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants"
         },
         "column": {
           "type": ["string", "null"],
           "description": "The column it applies to. Null for every column.",
           "x-epack-label": "Column",
-          "x-epack-summary": "The column the privilege applies to. Empty for every column."
+          "x-epack-summary": "The column the privilege applies to. Empty for every column.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants"
         },
         "is_wildcard": {
           "type": ["boolean", "null"],
@@ -788,19 +1277,144 @@
           "x-epack-label": "Wildcard grant",
           "x-epack-summary": "Whether the privilege covers every database or table whose name starts with the name given, as a grant on sales*.* does. Empty when the service runs ClickHouse older than 26.7.",
           "x-epack-method": "Copies system.grants.is_wildcard, which ClickHouse has from version 26.7.",
-          "x-epack-null": "The service runs a ClickHouse version older than 26.7, which has no is_wildcard column."
+          "x-epack-null": "The service runs a ClickHouse version older than 26.7, which has no is_wildcard column.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "identity_access"
         },
         "is_partial_revoke": {
           "type": "boolean",
           "description": "Whether the row revokes part of a broader grant.",
           "x-epack-label": "Partial revoke",
-          "x-epack-summary": "Whether the entry revokes part of a broader grant."
+          "x-epack-summary": "Whether the entry revokes part of a broader grant.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants",
+          "x-epack-on": "Revoked",
+          "x-epack-off": "Granted"
         },
         "grant_option": {
           "type": "boolean",
           "description": "Whether the grantee may grant the privilege to others.",
           "x-epack-label": "Grant option",
-          "x-epack-summary": "Whether the grantee may grant the privilege to others."
+          "x-epack-summary": "Whether the grantee may grant the privilege to others.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants",
+          "x-epack-on": "Can grant",
+          "x-epack-off": "Cannot grant"
+        }
+      }
+    },
+        "grant_cloud_managed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "user_name",
+        "role_name",
+        "access_type",
+        "access_object",
+        "database",
+        "table",
+        "column",
+        "is_wildcard",
+        "is_partial_revoke",
+        "grant_option"
+      ],
+      "properties": {
+        "user_name": {
+          "type": ["string", "null"],
+          "description": "The user the privilege is granted to. Null when it is granted to a role.",
+          "x-epack-label": "Grantee user",
+          "x-epack-summary": "The user the privilege is granted to. Empty when it is granted to a role.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants"
+        },
+        "role_name": {
+          "type": ["string", "null"],
+          "description": "The role the privilege is granted to. Null when it is granted to a user.",
+          "x-epack-label": "Grantee role",
+          "x-epack-summary": "The role the privilege is granted to. Empty when it is granted to a user.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants"
+        },
+        "access_type": {
+          "type": "string",
+          "description": "The privilege, such as SELECT or CREATE USER.",
+          "x-epack-label": "Privilege",
+          "x-epack-summary": "The privilege, such as SELECT or CREATE USER.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants"
+        },
+        "access_object": {
+          "type": ["string", "null"],
+          "description": "The source of a READ or WRITE grant, such as S3, or the user of a SET DEFINER grant. It is an empty string for every source or user, and for any other privilege. Null when the server runs a ClickHouse version older than 25.8, which has no access_object column.",
+          "x-epack-label": "Source or user",
+          "x-epack-summary": "The source a READ or WRITE privilege covers, such as S3, or the user a SET DEFINER privilege covers. It is blank for every source or user, and empty when the service runs ClickHouse older than 25.8.",
+          "x-epack-method": "Copies system.grants.access_object, which ClickHouse has from version 25.8.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context"
+        },
+        "database": {
+          "type": ["string", "null"],
+          "description": "The database it applies to. Null for every database.",
+          "x-epack-label": "Database",
+          "x-epack-summary": "The database the privilege applies to. Empty for every database.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants"
+        },
+        "table": {
+          "type": ["string", "null"],
+          "description": "The table it applies to. Null for every table.",
+          "x-epack-label": "Table",
+          "x-epack-summary": "The table the privilege applies to. Empty for every table.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants"
+        },
+        "column": {
+          "type": ["string", "null"],
+          "description": "The column it applies to. Null for every column.",
+          "x-epack-label": "Column",
+          "x-epack-summary": "The column the privilege applies to. Empty for every column.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants"
+        },
+        "is_wildcard": {
+          "type": ["boolean", "null"],
+          "description": "Whether the grant names a prefix, as in sales*.* or sales.order*. The prefix is in table, or in database when table is null, and the grant covers every name that starts with it. Null when the server runs a ClickHouse version older than 26.7, which has no is_wildcard column.",
+          "x-epack-label": "Wildcard grant",
+          "x-epack-summary": "Whether the privilege covers every database or table whose name starts with the name given, as a grant on sales*.* does. Empty when the service runs ClickHouse older than 26.7.",
+          "x-epack-method": "Copies system.grants.is_wildcard, which ClickHouse has from version 26.7.",
+          "x-epack-null": "The service runs a ClickHouse version older than 26.7, which has no is_wildcard column.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context"
+        },
+        "is_partial_revoke": {
+          "type": "boolean",
+          "description": "Whether the row revokes part of a broader grant.",
+          "x-epack-label": "Partial revoke",
+          "x-epack-summary": "Whether the entry revokes part of a broader grant.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants",
+          "x-epack-on": "Revoked",
+          "x-epack-off": "Granted"
+        },
+        "grant_option": {
+          "type": "boolean",
+          "description": "Whether the grantee may grant the privilege to others.",
+          "x-epack-label": "Grant option",
+          "x-epack-summary": "Whether the grantee may grant the privilege to others.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants",
+          "x-epack-on": "Can grant",
+          "x-epack-off": "Cannot grant"
         }
       }
     },
@@ -813,33 +1427,102 @@
           "type": "string",
           "description": "The profile's name.",
           "x-epack-label": "Profile",
-          "x-epack-summary": "The profile's name."
+          "x-epack-summary": "The profile's name.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profiles"
         },
         "storage": {
           "type": "string",
           "description": "Where the server keeps the profile.",
           "x-epack-label": "Storage",
-          "x-epack-summary": "Where the server keeps the profile."
+          "x-epack-summary": "Where the server keeps the profile.",
+          "x-epack-kind": "enum",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profiles"
         },
         "apply_to_all": {
           "type": "boolean",
           "description": "Whether it applies to every user and role, apart from those in apply_to_except.",
           "x-epack-label": "Applies to everyone",
-          "x-epack-summary": "Whether the profile applies to every user and role, apart from those listed as exceptions."
+          "x-epack-summary": "Whether the profile applies to every user and role, apart from those listed as exceptions.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profiles",
+          "x-epack-on": "Everyone",
+          "x-epack-off": "Listed only"
         },
         "apply_to_list": {
           "type": "array",
           "description": "The users and roles it applies to, when apply_to_all is false.",
           "x-epack-label": "Applies to",
           "x-epack-summary": "The users and roles the profile applies to, when it does not apply to everyone.",
-          "items": {"type": "string"}
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profiles"
         },
         "apply_to_except": {
           "type": "array",
           "description": "The users and roles it does not apply to, when apply_to_all is true.",
           "x-epack-label": "Exceptions",
           "x-epack-summary": "The users and roles the profile does not apply to, when it applies to everyone.",
-          "items": {"type": "string"}
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profiles"
+        }
+      }
+    },
+        "settings_profile_cloud_managed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "storage", "apply_to_all", "apply_to_list", "apply_to_except"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The profile's name.",
+          "x-epack-label": "Profile",
+          "x-epack-summary": "The profile's name.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profiles"
+        },
+        "storage": {
+          "type": "string",
+          "description": "Where the server keeps the profile.",
+          "x-epack-label": "Storage",
+          "x-epack-summary": "Where the server keeps the profile.",
+          "x-epack-kind": "enum",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profiles"
+        },
+        "apply_to_all": {
+          "type": "boolean",
+          "description": "Whether it applies to every user and role, apart from those in apply_to_except.",
+          "x-epack-label": "Applies to everyone",
+          "x-epack-summary": "Whether the profile applies to every user and role, apart from those listed as exceptions.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profiles",
+          "x-epack-on": "Everyone",
+          "x-epack-off": "Listed only"
+        },
+        "apply_to_list": {
+          "type": "array",
+          "description": "The users and roles it applies to, when apply_to_all is false.",
+          "x-epack-label": "Applies to",
+          "x-epack-summary": "The users and roles the profile applies to, when it does not apply to everyone.",
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profiles"
+        },
+        "apply_to_except": {
+          "type": "array",
+          "description": "The users and roles it does not apply to, when apply_to_all is true.",
+          "x-epack-label": "Exceptions",
+          "x-epack-summary": "The users and roles the profile does not apply to, when it applies to everyone.",
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profiles"
         }
       }
     },
@@ -862,55 +1545,180 @@
           "type": ["string", "null"],
           "description": "The profile the element belongs to, or null.",
           "x-epack-label": "Profile",
-          "x-epack-summary": "The profile the setting belongs to. Empty when it is set on a user or role."
+          "x-epack-summary": "The profile the setting belongs to. Empty when it is set on a user or role.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
         },
         "user_name": {
           "type": ["string", "null"],
           "description": "The user the element is set on, or null.",
           "x-epack-label": "User",
-          "x-epack-summary": "The user the setting is set on. Empty when it belongs to a profile or role."
+          "x-epack-summary": "The user the setting is set on. Empty when it belongs to a profile or role.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
         },
         "role_name": {
           "type": ["string", "null"],
           "description": "The role the element is set on, or null.",
           "x-epack-label": "Role",
-          "x-epack-summary": "The role the setting is set on. Empty when it belongs to a profile or user."
+          "x-epack-summary": "The role the setting is set on. Empty when it belongs to a profile or user.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
         },
         "setting_name": {
           "type": ["string", "null"],
           "description": "The setting, such as readonly. Null when the element only inherits a profile.",
           "x-epack-label": "Setting",
-          "x-epack-summary": "The setting, such as readonly. Empty when the entry only inherits a profile."
+          "x-epack-summary": "The setting, such as readonly. Empty when the entry only inherits a profile.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
         },
         "value": {
           "type": ["string", "null"],
           "description": "The setting's value, or null when the element sets none.",
           "x-epack-label": "Value",
-          "x-epack-summary": "The setting's value. Empty when the entry sets none."
+          "x-epack-summary": "The setting's value. Empty when the entry sets none.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
         },
         "min": {
           "type": ["string", "null"],
           "description": "The lowest value the setting may be changed to, or null.",
           "x-epack-label": "Minimum",
-          "x-epack-summary": "The lowest value the setting may be changed to. Empty when there is no minimum."
+          "x-epack-summary": "The lowest value the setting may be changed to. Empty when there is no minimum.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
         },
         "max": {
           "type": ["string", "null"],
           "description": "The highest value the setting may be changed to, or null.",
           "x-epack-label": "Maximum",
-          "x-epack-summary": "The highest value the setting may be changed to. Empty when there is no maximum."
+          "x-epack-summary": "The highest value the setting may be changed to. Empty when there is no maximum.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
         },
         "writability": {
           "type": ["string", "null"],
           "description": "WRITABLE, CONST, or CHANGEABLE_IN_READONLY, or null when the element sets no constraint.",
           "x-epack-label": "Writability",
-          "x-epack-summary": "WRITABLE, CONST, or CHANGEABLE_IN_READONLY. Empty when the entry sets no constraint."
+          "x-epack-summary": "WRITABLE, CONST, or CHANGEABLE_IN_READONLY. Empty when the entry sets no constraint.",
+          "x-epack-kind": "enum",
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
         },
         "inherit_profile": {
           "type": ["string", "null"],
           "description": "The profile the element inherits, or null.",
           "x-epack-label": "Inherited profile",
-          "x-epack-summary": "The profile the entry inherits. Empty when it inherits none."
+          "x-epack-summary": "The profile the entry inherits. Empty when it inherits none.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
+        }
+      }
+    },
+        "settings_profile_element_cloud_managed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile_name",
+        "user_name",
+        "role_name",
+        "setting_name",
+        "value",
+        "min",
+        "max",
+        "writability",
+        "inherit_profile"
+      ],
+      "properties": {
+        "profile_name": {
+          "type": ["string", "null"],
+          "description": "The profile the element belongs to, or null.",
+          "x-epack-label": "Profile",
+          "x-epack-summary": "The profile the setting belongs to. Empty when it is set on a user or role.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
+        },
+        "user_name": {
+          "type": ["string", "null"],
+          "description": "The user the element is set on, or null.",
+          "x-epack-label": "User",
+          "x-epack-summary": "The user the setting is set on. Empty when it belongs to a profile or role.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
+        },
+        "role_name": {
+          "type": ["string", "null"],
+          "description": "The role the element is set on, or null.",
+          "x-epack-label": "Role",
+          "x-epack-summary": "The role the setting is set on. Empty when it belongs to a profile or user.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
+        },
+        "setting_name": {
+          "type": ["string", "null"],
+          "description": "The setting, such as readonly. Null when the element only inherits a profile.",
+          "x-epack-label": "Setting",
+          "x-epack-summary": "The setting, such as readonly. Empty when the entry only inherits a profile.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
+        },
+        "value": {
+          "type": ["string", "null"],
+          "description": "The setting's value, or null when the element sets none.",
+          "x-epack-label": "Value",
+          "x-epack-summary": "The setting's value. Empty when the entry sets none.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
+        },
+        "min": {
+          "type": ["string", "null"],
+          "description": "The lowest value the setting may be changed to, or null.",
+          "x-epack-label": "Minimum",
+          "x-epack-summary": "The lowest value the setting may be changed to. Empty when there is no minimum.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
+        },
+        "max": {
+          "type": ["string", "null"],
+          "description": "The highest value the setting may be changed to, or null.",
+          "x-epack-label": "Maximum",
+          "x-epack-summary": "The highest value the setting may be changed to. Empty when there is no maximum.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
+        },
+        "writability": {
+          "type": ["string", "null"],
+          "description": "WRITABLE, CONST, or CHANGEABLE_IN_READONLY, or null when the element sets no constraint.",
+          "x-epack-label": "Writability",
+          "x-epack-summary": "WRITABLE, CONST, or CHANGEABLE_IN_READONLY. Empty when the entry sets no constraint.",
+          "x-epack-kind": "enum",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
+        },
+        "inherit_profile": {
+          "type": ["string", "null"],
+          "description": "The profile the element inherits, or null.",
+          "x-epack-label": "Inherited profile",
+          "x-epack-summary": "The profile the entry inherits. Empty when it inherits none.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
         }
       }
     },
@@ -923,20 +1731,28 @@
           "type": "string",
           "description": "The quota's name.",
           "x-epack-label": "Quota",
-          "x-epack-summary": "The quota's name."
+          "x-epack-summary": "The quota's name.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quotas"
         },
         "storage": {
           "type": "string",
           "description": "Where the server keeps the quota.",
           "x-epack-label": "Storage",
-          "x-epack-summary": "Where the server keeps the quota."
+          "x-epack-summary": "Where the server keeps the quota.",
+          "x-epack-kind": "enum",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quotas"
         },
         "keys": {
           "type": "array",
           "description": "What usage is counted by, such as user_name. Empty when it is counted for everyone together.",
           "x-epack-label": "Counted by",
           "x-epack-summary": "What usage is counted by, such as user_name. Empty when it is counted for everyone together.",
-          "items": {"type": "string"}
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quotas"
         },
         "durations": {
           "type": "array",
@@ -947,28 +1763,118 @@
             "type": "integer",
             "minimum": 0,
             "x-epack-label": "Interval length",
-            "x-epack-summary": "The length of one of the quota's intervals, in seconds."
-          }
+            "x-epack-summary": "The length of one of the quota's intervals, in seconds.",
+            "x-epack-kind": "count"
+          },
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quotas"
         },
         "apply_to_all": {
           "type": "boolean",
           "description": "Whether it applies to every user and role, apart from those in apply_to_except.",
           "x-epack-label": "Applies to everyone",
-          "x-epack-summary": "Whether the quota applies to every user and role, apart from those listed as exceptions."
+          "x-epack-summary": "Whether the quota applies to every user and role, apart from those listed as exceptions.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quotas",
+          "x-epack-on": "Everyone",
+          "x-epack-off": "Listed only"
         },
         "apply_to_list": {
           "type": "array",
           "description": "The users and roles it applies to, when apply_to_all is false.",
           "x-epack-label": "Applies to",
           "x-epack-summary": "The users and roles the quota applies to, when it does not apply to everyone.",
-          "items": {"type": "string"}
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quotas"
         },
         "apply_to_except": {
           "type": "array",
           "description": "The users and roles it does not apply to, when apply_to_all is true.",
           "x-epack-label": "Exceptions",
           "x-epack-summary": "The users and roles the quota does not apply to, when it applies to everyone.",
-          "items": {"type": "string"}
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quotas"
+        }
+      }
+    },
+        "quota_cloud_managed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "storage", "keys", "durations", "apply_to_all", "apply_to_list", "apply_to_except"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The quota's name.",
+          "x-epack-label": "Quota",
+          "x-epack-summary": "The quota's name.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quotas"
+        },
+        "storage": {
+          "type": "string",
+          "description": "Where the server keeps the quota.",
+          "x-epack-label": "Storage",
+          "x-epack-summary": "Where the server keeps the quota.",
+          "x-epack-kind": "enum",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quotas"
+        },
+        "keys": {
+          "type": "array",
+          "description": "What usage is counted by, such as user_name. Empty when it is counted for everyone together.",
+          "x-epack-label": "Counted by",
+          "x-epack-summary": "What usage is counted by, such as user_name. Empty when it is counted for everyone together.",
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quotas"
+        },
+        "durations": {
+          "type": "array",
+          "description": "The length of each interval, in seconds.",
+          "x-epack-label": "Intervals",
+          "x-epack-summary": "The length of each interval, in seconds.",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "x-epack-label": "Interval length",
+            "x-epack-summary": "The length of one of the quota's intervals, in seconds.",
+            "x-epack-kind": "count"
+          },
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quotas"
+        },
+        "apply_to_all": {
+          "type": "boolean",
+          "description": "Whether it applies to every user and role, apart from those in apply_to_except.",
+          "x-epack-label": "Applies to everyone",
+          "x-epack-summary": "Whether the quota applies to every user and role, apart from those listed as exceptions.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quotas",
+          "x-epack-on": "Everyone",
+          "x-epack-off": "Listed only"
+        },
+        "apply_to_list": {
+          "type": "array",
+          "description": "The users and roles it applies to, when apply_to_all is false.",
+          "x-epack-label": "Applies to",
+          "x-epack-summary": "The users and roles the quota applies to, when it does not apply to everyone.",
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quotas"
+        },
+        "apply_to_except": {
+          "type": "array",
+          "description": "The users and roles it does not apply to, when apply_to_all is true.",
+          "x-epack-label": "Exceptions",
+          "x-epack-summary": "The users and roles the quota does not apply to, when it applies to everyone.",
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quotas"
         }
       }
     },
@@ -981,20 +1887,31 @@
           "type": "string",
           "description": "The quota.",
           "x-epack-label": "Quota",
-          "x-epack-summary": "The quota the limits belong to."
+          "x-epack-summary": "The quota the limits belong to.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quota_limits"
         },
         "duration": {
           "type": "integer",
           "minimum": 0,
           "description": "The interval's length, in seconds.",
           "x-epack-label": "Interval",
-          "x-epack-summary": "The interval's length, in seconds."
+          "x-epack-summary": "The interval's length, in seconds.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quota_limits"
         },
         "is_randomized_interval": {
           "type": "boolean",
           "description": "Whether the interval starts at a random offset.",
           "x-epack-label": "Randomized interval",
-          "x-epack-summary": "Whether the interval starts at a random offset."
+          "x-epack-summary": "Whether the interval starts at a random offset.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quota_limits",
+          "x-epack-on": "Randomized",
+          "x-epack-off": "Fixed"
         },
         "limits": {
           "type": "object",
@@ -1005,8 +1922,63 @@
             "type": "number",
             "minimum": 0,
             "x-epack-label": "Limit",
-            "x-epack-summary": "The highest amount of this usage allowed in one interval, such as a number of queries or of bytes read."
-          }
+            "x-epack-summary": "The highest amount of this usage allowed in one interval, such as a number of queries or of bytes read.",
+            "x-epack-kind": "count"
+          },
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quota_limits"
+        }
+      }
+    },
+        "quota_limit_cloud_managed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quota_name", "duration", "is_randomized_interval", "limits"],
+      "properties": {
+        "quota_name": {
+          "type": "string",
+          "description": "The quota.",
+          "x-epack-label": "Quota",
+          "x-epack-summary": "The quota the limits belong to.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quota_limits"
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The interval's length, in seconds.",
+          "x-epack-label": "Interval",
+          "x-epack-summary": "The interval's length, in seconds.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quota_limits"
+        },
+        "is_randomized_interval": {
+          "type": "boolean",
+          "description": "Whether the interval starts at a random offset.",
+          "x-epack-label": "Randomized interval",
+          "x-epack-summary": "Whether the interval starts at a random offset.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quota_limits",
+          "x-epack-on": "Randomized",
+          "x-epack-off": "Fixed"
+        },
+        "limits": {
+          "type": "object",
+          "description": "The limits that are set, keyed by their name in system.quota_limits without max_, such as queries or failed_sequential_authentications.",
+          "x-epack-label": "Limits",
+          "x-epack-summary": "The limits that are set, keyed by name, such as queries or failed_sequential_authentications.",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "x-epack-label": "Limit",
+            "x-epack-summary": "The highest amount of this usage allowed in one interval, such as a number of queries or of bytes read.",
+            "x-epack-kind": "count"
+          },
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quota_limits"
         }
       }
     },
@@ -1029,57 +2001,188 @@
           "type": "string",
           "description": "The policy's full name, such as tenant_a ON app.events.",
           "x-epack-label": "Policy",
-          "x-epack-summary": "The policy's full name, such as tenant_a ON app.events."
+          "x-epack-summary": "The policy's full name, such as tenant_a ON app.events.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies"
         },
         "short_name": {
           "type": "string",
           "description": "The policy's name.",
           "x-epack-label": "Short name",
-          "x-epack-summary": "The policy's name without its table."
+          "x-epack-summary": "The policy's name without its table.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies"
         },
         "database": {
           "type": "string",
           "description": "The database the policy applies to.",
           "x-epack-label": "Database",
-          "x-epack-summary": "The database the policy applies to."
+          "x-epack-summary": "The database the policy applies to.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "data_protection",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies"
         },
         "table": {
           "type": "string",
           "description": "The table the policy applies to, or empty for the whole database.",
           "x-epack-label": "Table",
-          "x-epack-summary": "The table the policy applies to. Empty for the whole database."
+          "x-epack-summary": "The table the policy applies to. Empty for the whole database.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "data_protection",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies"
         },
         "storage": {
           "type": "string",
           "description": "Where the server keeps the policy.",
           "x-epack-label": "Storage",
-          "x-epack-summary": "Where the server keeps the policy."
+          "x-epack-summary": "Where the server keeps the policy.",
+          "x-epack-kind": "enum",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies"
         },
         "is_restrictive": {
           "type": "boolean",
           "description": "Whether the policy is restrictive rather than permissive.",
           "x-epack-label": "Restrictive",
-          "x-epack-summary": "Whether the policy is restrictive. A restrictive policy narrows what permissive policies allow."
+          "x-epack-summary": "Whether the policy is restrictive. A restrictive policy narrows what permissive policies allow.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "data_protection",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies",
+          "x-epack-on": "Restrictive",
+          "x-epack-off": "Permissive"
         },
         "apply_to_all": {
           "type": "boolean",
           "description": "Whether it applies to every user and role, apart from those in apply_to_except.",
           "x-epack-label": "Applies to everyone",
-          "x-epack-summary": "Whether the policy applies to every user and role, apart from those listed as exceptions."
+          "x-epack-summary": "Whether the policy applies to every user and role, apart from those listed as exceptions.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "data_protection",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies",
+          "x-epack-on": "Everyone",
+          "x-epack-off": "Listed only"
         },
         "apply_to_list": {
           "type": "array",
           "description": "The users and roles it applies to, when apply_to_all is false.",
           "x-epack-label": "Applies to",
           "x-epack-summary": "The users and roles the policy applies to, when it does not apply to everyone.",
-          "items": {"type": "string"}
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "data_protection",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies"
         },
         "apply_to_except": {
           "type": "array",
           "description": "The users and roles it does not apply to, when apply_to_all is true.",
           "x-epack-label": "Exceptions",
           "x-epack-summary": "The users and roles the policy does not apply to, when it applies to everyone.",
-          "items": {"type": "string"}
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "data_protection",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies"
+        }
+      }
+    },
+        "row_policy_cloud_managed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "short_name",
+        "database",
+        "table",
+        "storage",
+        "is_restrictive",
+        "apply_to_all",
+        "apply_to_list",
+        "apply_to_except"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The policy's full name, such as tenant_a ON app.events.",
+          "x-epack-label": "Policy",
+          "x-epack-summary": "The policy's full name, such as tenant_a ON app.events.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies"
+        },
+        "short_name": {
+          "type": "string",
+          "description": "The policy's name.",
+          "x-epack-label": "Short name",
+          "x-epack-summary": "The policy's name without its table.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies"
+        },
+        "database": {
+          "type": "string",
+          "description": "The database the policy applies to.",
+          "x-epack-label": "Database",
+          "x-epack-summary": "The database the policy applies to.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies"
+        },
+        "table": {
+          "type": "string",
+          "description": "The table the policy applies to, or empty for the whole database.",
+          "x-epack-label": "Table",
+          "x-epack-summary": "The table the policy applies to. Empty for the whole database.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies"
+        },
+        "storage": {
+          "type": "string",
+          "description": "Where the server keeps the policy.",
+          "x-epack-label": "Storage",
+          "x-epack-summary": "Where the server keeps the policy.",
+          "x-epack-kind": "enum",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies"
+        },
+        "is_restrictive": {
+          "type": "boolean",
+          "description": "Whether the policy is restrictive rather than permissive.",
+          "x-epack-label": "Restrictive",
+          "x-epack-summary": "Whether the policy is restrictive. A restrictive policy narrows what permissive policies allow.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies",
+          "x-epack-on": "Restrictive",
+          "x-epack-off": "Permissive"
+        },
+        "apply_to_all": {
+          "type": "boolean",
+          "description": "Whether it applies to every user and role, apart from those in apply_to_except.",
+          "x-epack-label": "Applies to everyone",
+          "x-epack-summary": "Whether the policy applies to every user and role, apart from those listed as exceptions.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies",
+          "x-epack-on": "Everyone",
+          "x-epack-off": "Listed only"
+        },
+        "apply_to_list": {
+          "type": "array",
+          "description": "The users and roles it applies to, when apply_to_all is false.",
+          "x-epack-label": "Applies to",
+          "x-epack-summary": "The users and roles the policy applies to, when it does not apply to everyone.",
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies"
+        },
+        "apply_to_except": {
+          "type": "array",
+          "description": "The users and roles it does not apply to, when apply_to_all is true.",
+          "x-epack-label": "Exceptions",
+          "x-epack-summary": "The users and roles the policy does not apply to, when it applies to everyone.",
+          "items": {"type": "string", "x-epack-kind": "identifier"},
+          "x-epack-topic": "context",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies"
         }
       }
     },
@@ -1093,19 +2196,25 @@
           "description": "The service's host, as the configuration names it. Left out below the audit level, where the service's position in the list identifies it.",
           "x-epack-label": "Service host",
           "x-epack-summary": "The service's HTTPS host.",
-          "x-epack-level": "audit"
+          "x-epack-level": "audit",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context"
         },
         "user": {
           "type": "string",
           "description": "The database user the collector read the service as.",
           "x-epack-label": "Collector database user",
-          "x-epack-summary": "The database user the collector read the service as."
+          "x-epack-summary": "The database user the collector read the service as.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context"
         },
         "version": {
           "type": "string",
           "description": "The server's ClickHouse version.",
           "x-epack-label": "ClickHouse version",
-          "x-epack-summary": "The ClickHouse version the service runs."
+          "x-epack-summary": "The ClickHouse version the service runs.",
+          "x-epack-kind": "identifier",
+          "x-epack-topic": "context"
         },
         "users": {
           "type": "object",
@@ -1128,7 +2237,10 @@
               "x-epack-label": "Database users",
               "x-epack-summary": "The organization's database users, including the default and SQL console users. ClickHouse Cloud's own users, stored in users_xml, are left out.",
               "x-epack-method": "Counts the users in system.users that are not stored in users_xml.",
-              "x-epack-rollup": {"rows": "inventory", "as": "count"}
+              "x-epack-rollup": {"rows": "inventory", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
             },
             "cloud_managed_count": {
               "type": "integer",
@@ -1137,7 +2249,10 @@
               "x-epack-label": "ClickHouse Cloud users",
               "x-epack-summary": "Database users ClickHouse Cloud keeps for running the service, stored in users_xml.",
               "x-epack-method": "Counts the users in system.users that are stored in users_xml.",
-              "x-epack-rollup": {"rows": "cloud_managed", "as": "count"}
+              "x-epack-rollup": {"rows": "cloud_managed", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "context",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
             },
             "no_password_count": {
               "type": "integer",
@@ -1145,9 +2260,12 @@
               "description": "The customer's users who can sign in with no password.",
               "x-epack-label": "Users without a password",
               "x-epack-summary": "The organization's database users who can sign in with no password. A no_password method past its valid until time does not count.",
-              "x-epack-goal": "lower",
+              "x-epack-goal": "zero",
               "x-epack-method": "Counts the customer's users in system.users that have a no_password method with no valid_until, or with one later than collected_at.",
-              "x-epack-rollup": {"rows": "inventory", "where": "/no_password", "as": "count"}
+              "x-epack-rollup": {"rows": "inventory", "where": "/no_password", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
             },
             "plaintext_password_count": {
               "type": "integer",
@@ -1155,9 +2273,12 @@
               "description": "The customer's users with a password kept in plain text.",
               "x-epack-label": "Users with a plain text password",
               "x-epack-summary": "The organization's database users whose password is kept in plain text.",
-              "x-epack-goal": "lower",
+              "x-epack-goal": "zero",
               "x-epack-method": "Counts the customer's users in system.users whose auth_type list includes plaintext_password.",
-              "x-epack-rollup": {"rows": "inventory", "where": "/plaintext_password", "as": "count"}
+              "x-epack-rollup": {"rows": "inventory", "where": "/plaintext_password", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
             },
             "any_host_count": {
               "type": "integer",
@@ -1165,9 +2286,12 @@
               "description": "The customer's users who may connect from any address.",
               "x-epack-label": "Users allowed from any address",
               "x-epack-summary": "The organization's database users who may connect from any address.",
-              "x-epack-goal": "lower",
+              "x-epack-goal": "zero",
               "x-epack-method": "Counts the customer's users in system.users whose host_ip list includes ::/0 or 0.0.0.0/0.",
-              "x-epack-rollup": {"rows": "inventory", "where": "/any_host", "as": "count"}
+              "x-epack-rollup": {"rows": "inventory", "where": "/any_host", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "network_security",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
             },
             "inventory": {
               "type": "array",
@@ -1175,7 +2299,9 @@
               "x-epack-label": "Database user list",
               "x-epack-summary": "The organization's database users, sorted by name, with the default and sql-console users ClickHouse Cloud creates.",
               "x-epack-level": "audit",
-              "items": {"$ref": "#/$defs/database_user"}
+              "items": {"$ref": "#/$defs/database_user"},
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
             },
             "cloud_managed": {
               "type": "array",
@@ -1183,9 +2309,13 @@
               "x-epack-label": "ClickHouse Cloud database user list",
               "x-epack-summary": "The database users ClickHouse Cloud keeps for running the service, sorted by name.",
               "x-epack-level": "audit",
-              "items": {"$ref": "#/$defs/database_user"}
+              "items": {"$ref": "#/$defs/database_user_cloud_managed"},
+              "x-epack-topic": "context",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
             }
-          }
+          },
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/users"
         },
         "roles": {
           "type": "object",
@@ -1202,7 +2332,10 @@
               "x-epack-label": "Database roles",
               "x-epack-summary": "The organization's database roles, apart from the four ClickHouse Cloud creates in every service.",
               "x-epack-method": "Counts the roles in system.roles other than clickpipes_system, default_role, sql_console_admin, and sql_console_read_only.",
-              "x-epack-rollup": {"rows": "inventory", "as": "count"}
+              "x-epack-rollup": {"rows": "inventory", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/roles"
             },
             "cloud_managed_count": {
               "type": "integer",
@@ -1211,7 +2344,10 @@
               "x-epack-label": "ClickHouse Cloud roles",
               "x-epack-summary": "Roles ClickHouse Cloud creates in every service. They are clickpipes_system, default_role, sql_console_admin, and sql_console_read_only.",
               "x-epack-method": "Counts the roles in system.roles named clickpipes_system, default_role, sql_console_admin, or sql_console_read_only.",
-              "x-epack-rollup": {"rows": "cloud_managed", "as": "count"}
+              "x-epack-rollup": {"rows": "cloud_managed", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "context",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/roles"
             },
             "inventory": {
               "type": "array",
@@ -1219,7 +2355,9 @@
               "x-epack-label": "Database role list",
               "x-epack-summary": "The organization's database roles, sorted by name.",
               "x-epack-level": "audit",
-              "items": {"$ref": "#/$defs/database_role"}
+              "items": {"$ref": "#/$defs/database_role"},
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/roles"
             },
             "cloud_managed": {
               "type": "array",
@@ -1227,9 +2365,13 @@
               "x-epack-label": "ClickHouse Cloud database role list",
               "x-epack-summary": "The roles ClickHouse Cloud creates, sorted by name.",
               "x-epack-level": "audit",
-              "items": {"$ref": "#/$defs/database_role"}
+              "items": {"$ref": "#/$defs/database_role_cloud_managed"},
+              "x-epack-topic": "context",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/roles"
             }
-          }
+          },
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/roles"
         },
         "role_grants": {
           "type": "object",
@@ -1246,7 +2388,10 @@
               "x-epack-label": "Role grants",
               "x-epack-summary": "Roles granted to the organization's users and roles.",
               "x-epack-method": "Counts the rows in system.role_grants for the customer's users and roles.",
-              "x-epack-rollup": {"rows": "inventory", "as": "count"}
+              "x-epack-rollup": {"rows": "inventory", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/role_grants"
             },
             "cloud_managed_count": {
               "type": "integer",
@@ -1255,7 +2400,10 @@
               "x-epack-label": "ClickHouse Cloud role grants",
               "x-epack-summary": "Roles granted to ClickHouse Cloud's own users and roles.",
               "x-epack-method": "Counts the rows in system.role_grants for ClickHouse Cloud's own users and roles.",
-              "x-epack-rollup": {"rows": "cloud_managed", "as": "count"}
+              "x-epack-rollup": {"rows": "cloud_managed", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "context",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/role_grants"
             },
             "with_admin_option_count": {
               "type": "integer",
@@ -1264,7 +2412,10 @@
               "x-epack-label": "Role grants with admin option",
               "x-epack-summary": "Role grants to the organization's users and roles that let the grantee grant the role to others.",
               "x-epack-method": "Counts the customer's rows in system.role_grants that have with_admin_option set.",
-              "x-epack-rollup": {"rows": "inventory", "where": "/with_admin_option", "as": "count"}
+              "x-epack-rollup": {"rows": "inventory", "where": "/with_admin_option", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/role_grants"
             },
             "inventory": {
               "type": "array",
@@ -1272,7 +2423,9 @@
               "x-epack-label": "Role grant list",
               "x-epack-summary": "The roles granted to the organization's users and roles.",
               "x-epack-level": "audit",
-              "items": {"$ref": "#/$defs/role_grant"}
+              "items": {"$ref": "#/$defs/role_grant"},
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/role_grants"
             },
             "cloud_managed": {
               "type": "array",
@@ -1280,9 +2433,13 @@
               "x-epack-label": "ClickHouse Cloud role grant list",
               "x-epack-summary": "The roles granted to ClickHouse Cloud's own users and roles.",
               "x-epack-level": "audit",
-              "items": {"$ref": "#/$defs/role_grant"}
+              "items": {"$ref": "#/$defs/role_grant_cloud_managed"},
+              "x-epack-topic": "context",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/role_grants"
             }
-          }
+          },
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/role_grants"
         },
         "grants": {
           "type": "object",
@@ -1299,7 +2456,10 @@
               "x-epack-label": "Privileges",
               "x-epack-summary": "Privilege entries for the organization's users and roles, counting each partial revoke as its own entry.",
               "x-epack-method": "Counts the rows in system.grants for the customer's users and roles, partial revokes included.",
-              "x-epack-rollup": {"rows": "inventory", "as": "count"}
+              "x-epack-rollup": {"rows": "inventory", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants"
             },
             "cloud_managed_count": {
               "type": "integer",
@@ -1308,7 +2468,10 @@
               "x-epack-label": "ClickHouse Cloud privileges",
               "x-epack-summary": "Privilege entries for ClickHouse Cloud's own users and roles.",
               "x-epack-method": "Counts the rows in system.grants for ClickHouse Cloud's own users and roles.",
-              "x-epack-rollup": {"rows": "cloud_managed", "as": "count"}
+              "x-epack-rollup": {"rows": "cloud_managed", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "context",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants"
             },
             "grant_option_count": {
               "type": "integer",
@@ -1317,7 +2480,10 @@
               "x-epack-label": "Privileges with grant option",
               "x-epack-summary": "Privileges of the organization's users and roles that the grantee may grant to others.",
               "x-epack-method": "Counts the customer's rows in system.grants that have grant_option set, partial revokes included.",
-              "x-epack-rollup": {"rows": "inventory", "where": "/grant_option", "as": "count"}
+              "x-epack-rollup": {"rows": "inventory", "where": "/grant_option", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants"
             },
             "inventory": {
               "type": "array",
@@ -1325,7 +2491,9 @@
               "x-epack-label": "Privilege list",
               "x-epack-summary": "The privileges of the organization's users and roles, with each partial revoke as its own entry.",
               "x-epack-level": "audit",
-              "items": {"$ref": "#/$defs/grant"}
+              "items": {"$ref": "#/$defs/grant"},
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants"
             },
             "cloud_managed": {
               "type": "array",
@@ -1333,9 +2501,13 @@
               "x-epack-label": "ClickHouse Cloud privilege list",
               "x-epack-summary": "The privileges of ClickHouse Cloud's own users and roles.",
               "x-epack-level": "audit",
-              "items": {"$ref": "#/$defs/grant"}
+              "items": {"$ref": "#/$defs/grant_cloud_managed"},
+              "x-epack-topic": "context",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants"
             }
-          }
+          },
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/grants"
         },
         "settings_profiles": {
           "type": "object",
@@ -1352,7 +2524,10 @@
               "x-epack-label": "Settings profiles",
               "x-epack-summary": "The organization's settings profiles.",
               "x-epack-method": "Counts the profiles in system.settings_profiles that are not stored in users_xml.",
-              "x-epack-rollup": {"rows": "inventory", "as": "count"}
+              "x-epack-rollup": {"rows": "inventory", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "configuration",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profiles"
             },
             "cloud_managed_count": {
               "type": "integer",
@@ -1361,7 +2536,10 @@
               "x-epack-label": "ClickHouse Cloud settings profiles",
               "x-epack-summary": "Settings profiles ClickHouse Cloud keeps for running the service, stored in users_xml.",
               "x-epack-method": "Counts the profiles in system.settings_profiles that are stored in users_xml.",
-              "x-epack-rollup": {"rows": "cloud_managed", "as": "count"}
+              "x-epack-rollup": {"rows": "cloud_managed", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "context",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profiles"
             },
             "inventory": {
               "type": "array",
@@ -1369,7 +2547,9 @@
               "x-epack-label": "Settings profile list",
               "x-epack-summary": "The organization's settings profiles, sorted by name.",
               "x-epack-level": "audit",
-              "items": {"$ref": "#/$defs/settings_profile"}
+              "items": {"$ref": "#/$defs/settings_profile"},
+              "x-epack-topic": "configuration",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profiles"
             },
             "cloud_managed": {
               "type": "array",
@@ -1377,9 +2557,13 @@
               "x-epack-label": "ClickHouse Cloud settings profile list",
               "x-epack-summary": "The settings profiles ClickHouse Cloud keeps for running the service, sorted by name.",
               "x-epack-level": "audit",
-              "items": {"$ref": "#/$defs/settings_profile"}
+              "items": {"$ref": "#/$defs/settings_profile_cloud_managed"},
+              "x-epack-topic": "context",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profiles"
             }
-          }
+          },
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profiles"
         },
         "settings_profile_elements": {
           "type": "object",
@@ -1396,7 +2580,10 @@
               "x-epack-label": "Profile settings",
               "x-epack-summary": "Settings the organization's profiles, users, and roles set.",
               "x-epack-method": "Counts the rows in system.settings_profile_elements that belong to the customer's profiles, users, and roles.",
-              "x-epack-rollup": {"rows": "inventory", "as": "count"}
+              "x-epack-rollup": {"rows": "inventory", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "configuration",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
             },
             "cloud_managed_count": {
               "type": "integer",
@@ -1405,7 +2592,10 @@
               "x-epack-label": "ClickHouse Cloud profile settings",
               "x-epack-summary": "Settings ClickHouse Cloud's own profiles, users, and roles set.",
               "x-epack-method": "Counts the rows in system.settings_profile_elements that belong to ClickHouse Cloud's own profiles, users, and roles.",
-              "x-epack-rollup": {"rows": "cloud_managed", "as": "count"}
+              "x-epack-rollup": {"rows": "cloud_managed", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "context",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
             },
             "inventory": {
               "type": "array",
@@ -1413,7 +2603,9 @@
               "x-epack-label": "Profile setting list",
               "x-epack-summary": "What the organization's profiles, users, and roles set. Each entry belongs to one profile, user, or role.",
               "x-epack-level": "audit",
-              "items": {"$ref": "#/$defs/settings_profile_element"}
+              "items": {"$ref": "#/$defs/settings_profile_element"},
+              "x-epack-topic": "configuration",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
             },
             "cloud_managed": {
               "type": "array",
@@ -1421,9 +2613,13 @@
               "x-epack-label": "ClickHouse Cloud profile setting list",
               "x-epack-summary": "What ClickHouse Cloud's own profiles, users, and roles set.",
               "x-epack-level": "audit",
-              "items": {"$ref": "#/$defs/settings_profile_element"}
+              "items": {"$ref": "#/$defs/settings_profile_element_cloud_managed"},
+              "x-epack-topic": "context",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
             }
-          }
+          },
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/settings_profile_elements"
         },
         "quotas": {
           "type": "object",
@@ -1440,7 +2636,10 @@
               "x-epack-label": "Quotas",
               "x-epack-summary": "The organization's quotas.",
               "x-epack-method": "Counts the quotas in system.quotas that are not stored in users_xml.",
-              "x-epack-rollup": {"rows": "inventory", "as": "count"}
+              "x-epack-rollup": {"rows": "inventory", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "configuration",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quotas"
             },
             "cloud_managed_count": {
               "type": "integer",
@@ -1449,7 +2648,10 @@
               "x-epack-label": "ClickHouse Cloud quotas",
               "x-epack-summary": "Quotas ClickHouse Cloud keeps for running the service, stored in users_xml.",
               "x-epack-method": "Counts the quotas in system.quotas that are stored in users_xml.",
-              "x-epack-rollup": {"rows": "cloud_managed", "as": "count"}
+              "x-epack-rollup": {"rows": "cloud_managed", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "context",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quotas"
             },
             "inventory": {
               "type": "array",
@@ -1457,7 +2659,9 @@
               "x-epack-label": "Quota list",
               "x-epack-summary": "The organization's quotas, sorted by name.",
               "x-epack-level": "audit",
-              "items": {"$ref": "#/$defs/quota"}
+              "items": {"$ref": "#/$defs/quota"},
+              "x-epack-topic": "configuration",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quotas"
             },
             "cloud_managed": {
               "type": "array",
@@ -1465,9 +2669,13 @@
               "x-epack-label": "ClickHouse Cloud quota list",
               "x-epack-summary": "The quotas ClickHouse Cloud keeps for running the service, sorted by name.",
               "x-epack-level": "audit",
-              "items": {"$ref": "#/$defs/quota"}
+              "items": {"$ref": "#/$defs/quota_cloud_managed"},
+              "x-epack-topic": "context",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quotas"
             }
-          }
+          },
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quotas"
         },
         "quota_limits": {
           "type": "object",
@@ -1484,7 +2692,10 @@
               "x-epack-label": "Quota limits",
               "x-epack-summary": "Interval entries of the organization's quotas. Each entry holds one quota's limits for one interval.",
               "x-epack-method": "Counts the rows in system.quota_limits for quotas that are not stored in users_xml.",
-              "x-epack-rollup": {"rows": "inventory", "as": "count"}
+              "x-epack-rollup": {"rows": "inventory", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "configuration",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quota_limits"
             },
             "cloud_managed_count": {
               "type": "integer",
@@ -1493,7 +2704,10 @@
               "x-epack-label": "ClickHouse Cloud quota limits",
               "x-epack-summary": "Interval entries of ClickHouse Cloud's own quotas. Each entry holds one quota's limits for one interval.",
               "x-epack-method": "Counts the rows in system.quota_limits for quotas that are stored in users_xml.",
-              "x-epack-rollup": {"rows": "cloud_managed", "as": "count"}
+              "x-epack-rollup": {"rows": "cloud_managed", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "context",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quota_limits"
             },
             "inventory": {
               "type": "array",
@@ -1501,7 +2715,9 @@
               "x-epack-label": "Quota limit list",
               "x-epack-summary": "The limits of the organization's quotas, one entry for each interval.",
               "x-epack-level": "audit",
-              "items": {"$ref": "#/$defs/quota_limit"}
+              "items": {"$ref": "#/$defs/quota_limit"},
+              "x-epack-topic": "configuration",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quota_limits"
             },
             "cloud_managed": {
               "type": "array",
@@ -1509,9 +2725,13 @@
               "x-epack-label": "ClickHouse Cloud quota limit list",
               "x-epack-summary": "The limits of ClickHouse Cloud's own quotas, one entry for each interval.",
               "x-epack-level": "audit",
-              "items": {"$ref": "#/$defs/quota_limit"}
+              "items": {"$ref": "#/$defs/quota_limit_cloud_managed"},
+              "x-epack-topic": "context",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quota_limits"
             }
-          }
+          },
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/quota_limits"
         },
         "row_policies": {
           "type": "object",
@@ -1528,7 +2748,10 @@
               "x-epack-label": "Row policies",
               "x-epack-summary": "The organization's row policies.",
               "x-epack-method": "Counts the policies in system.row_policies that are not stored in users_xml.",
-              "x-epack-rollup": {"rows": "inventory", "as": "count"}
+              "x-epack-rollup": {"rows": "inventory", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "data_protection",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies"
             },
             "cloud_managed_count": {
               "type": "integer",
@@ -1537,7 +2760,10 @@
               "x-epack-label": "ClickHouse Cloud row policies",
               "x-epack-summary": "Row policies ClickHouse Cloud keeps for running the service, stored in users_xml.",
               "x-epack-method": "Counts the policies in system.row_policies that are stored in users_xml.",
-              "x-epack-rollup": {"rows": "cloud_managed", "as": "count"}
+              "x-epack-rollup": {"rows": "cloud_managed", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "context",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies"
             },
             "inventory": {
               "type": "array",
@@ -1545,7 +2771,9 @@
               "x-epack-label": "Row policy list",
               "x-epack-summary": "The organization's row policies, sorted by name.",
               "x-epack-level": "audit",
-              "items": {"$ref": "#/$defs/row_policy"}
+              "items": {"$ref": "#/$defs/row_policy"},
+              "x-epack-topic": "data_protection",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies"
             },
             "cloud_managed": {
               "type": "array",
@@ -1553,9 +2781,13 @@
               "x-epack-label": "ClickHouse Cloud row policy list",
               "x-epack-summary": "The row policies ClickHouse Cloud keeps for running the service.",
               "x-epack-level": "audit",
-              "items": {"$ref": "#/$defs/row_policy"}
+              "items": {"$ref": "#/$defs/row_policy_cloud_managed"},
+              "x-epack-topic": "context",
+              "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies"
             }
-          }
+          },
+          "x-epack-topic": "data_protection",
+          "x-epack-source": "https://clickhouse.com/docs/reference/system-tables/row_policies"
         }
       }
     }

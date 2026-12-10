@@ -50,7 +50,6 @@ func TestCollectorKit(t *testing.T) {
 		Config:      kitConfig(),
 		Secrets:     kitSecrets(),
 		Clock:       kitNow,
-		FieldFaults: true,
 		Populations: []collectortest.Population{
 			{Operation: clickhouse.OpListInvitations, List: "/result", Reason: "An organization with no invitations waiting lists none."},
 			{Operation: clickhouse.OpListKeys, List: "/result/*/assignedRoles", Reason: "A key can hold no console role; the sandbox recording lists three."},
@@ -139,9 +138,12 @@ func TestCollectorKit(t *testing.T) {
 			clickhouse.OpListQuotaLimits,
 			clickhouse.OpListRowPolicies,
 		},
-		// The sign-in's response holds only strings the collector reads,
-		// which the sensitivity check leaves as they are.
-		Insensitive: []string{clickhouse.OpGetOrganization},
+		Waivers: []collectortest.Waiver{{
+			Check:   collectortest.WaiveInsensitive,
+			Subject: clickhouse.OpGetOrganization,
+			Reason:  "The organization's response, the first call and the check of the API key, holds only strings the collector copies as they are, which the sensitivity check leaves unchanged.",
+			Expires: "2027-12-10",
+		}},
 		// Every gap a fault leaves names the faulted call, since the clients
 		// build their errors with componentsdk.ResponseError.
 		GapOperations: true,

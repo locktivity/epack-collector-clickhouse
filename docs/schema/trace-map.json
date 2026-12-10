@@ -7757,5 +7757,37 @@
     "internal/collector/services.go:386": "\t}",
     "internal/collector/services.go:387": "\treturn out",
     "internal/collector/services.go:388": "}"
-  }
+  },
+  "suites": [
+    {
+      "name": "clickhouse",
+      "operations": [
+        "clickhouse.db.grants.list",
+        "clickhouse.db.quota_limits.list",
+        "clickhouse.db.quotas.list",
+        "clickhouse.db.role_grants.list",
+        "clickhouse.db.roles.list",
+        "clickhouse.db.row_policies.list",
+        "clickhouse.db.settings_profile_elements.list",
+        "clickhouse.db.settings_profiles.list",
+        "clickhouse.db.users.list",
+        "clickhouse.db.version.get",
+        "clickhouse.invitations.list",
+        "clickhouse.keys.list",
+        "clickhouse.members.list",
+        "clickhouse.organization.get",
+        "clickhouse.roles.list"
+      ],
+      "scenarios": 24,
+      "recordings": 1,
+      "waivers": [
+        {
+          "check": "insensitive",
+          "subject": "clickhouse.organization.get",
+          "reason": "The organization's response, the first call and the check of the API key, holds only strings the collector copies as they are, which the sensitivity check leaves unchanged.",
+          "expires": "2027-12-10"
+        }
+      ]
+    }
+  ]
 }
