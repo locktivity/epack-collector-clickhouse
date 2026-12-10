@@ -162,7 +162,7 @@ func newClickHouseSim(r *roster.Roster, now time.Time, rec *simulate.Recorded) [
 
 	org := map[string]any{
 		"id": kitOrgID, "name": r.Workspace.Name, "createdAt": simTime(now.AddDate(0, 0, -30)), "privateEndpoints": []any{}, "enableCoreDumps": true,
-		"capabilities": map[string]any{"snapshots": false},
+		"capabilities": map[string]any{"snapshots": false}, "knowledgeBasedAiSupportEnabled": true, "aiDataUseForProductImprovementEnabled": true,
 	}
 	out := []collectortest.Response{
 		{Operation: clickhouse.OpGetOrganization, URL: kitAPI, Body: apiBody(simulate.JSON(org))},
@@ -170,7 +170,8 @@ func newClickHouseSim(r *roster.Roster, now time.Time, rec *simulate.Recorded) [
 		{Operation: clickhouse.OpListInvitations, URL: kitAPI + "/invitations", Body: apiBody(simulate.JSON(simNonNil(invitations)))},
 		{Operation: clickhouse.OpListKeys, URL: kitAPI + "/keys?", Body: fmt.Sprintf(`{"status": 200, "requestId": %q, "limit": 250, "totalCount": %d, "nextCursor": null, "result": %s}`,
 			simulate.UUID("request", "keys"), len(keys), simulate.JSON(simNonNil(keys)))},
-		{Operation: clickhouse.OpListRoles, URL: kitAPI + "/roles", Body: apiBody(simulate.JSON(simNonNil(roles)))},
+		{Operation: clickhouse.OpListRoles, URL: kitAPI + "/roles", Body: fmt.Sprintf(`{"status": 200, "requestId": %q, "limit": 250, "nextCursor": null, "result": %s}`,
+			simulate.UUID("request", "roles"), simulate.JSON(simNonNil(roles)))},
 	}
 	for _, op := range []string{
 		clickhouse.OpGetVersion, clickhouse.OpListUsers, clickhouse.OpListDatabaseRoles, clickhouse.OpListRoleGrants, clickhouse.OpListGrants,
