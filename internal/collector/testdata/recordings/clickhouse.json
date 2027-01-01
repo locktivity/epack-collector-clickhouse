@@ -1,6 +1,6 @@
 {
   "name": "clickhouse",
-  "recorded_at": "2026-12-01T06:28:32Z",
+  "recorded_at": "2027-01-01T06:18:59Z",
   "collector": "clickhouse",
   "collector_version": "record",
   "config": {
@@ -24,7 +24,7 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"159-ONPEk4ZnzxTTWxuTqPXnPwaVbnk\""
+          "W/\"1ab-omzREGongrKd6uM/Xoqt7vSQ5+Y\""
         ],
         "X-Ratelimit-Limit": [
           "40"
@@ -36,7 +36,7 @@
           "37"
         ],
         "X-Ratelimit-Reset": [
-          "9.826"
+          "9.741"
         ]
       },
       "body": {
@@ -46,6 +46,9 @@
           "createdAt": "2026-10-22T13:22:33Z",
           "privateEndpoints": [],
           "enableCoreDumps": true,
+          "isPciEnabled": false,
+          "isHipaaEnabled": false,
+          "hipaaContractStatus": "not_requested",
           "capabilities": {
             "snapshots": false
           },
@@ -66,7 +69,7 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"5c2-9q8iuHODZ0XsI3S/YwetR1wYSEc\""
+          "W/\"5c2-O9rPmw5FztecFYikuZd+TmAN3JU\""
         ],
         "X-Ratelimit-Limit": [
           "40"
@@ -78,7 +81,7 @@
           "36"
         ],
         "X-Ratelimit-Reset": [
-          "9.79"
+          "9.653"
         ]
       },
       "body": {
@@ -164,7 +167,7 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"172-TnP1r2JSdRTaKgEkB1Npp3iLYIY\""
+          "W/\"172-c7XFKaKDqoBEqPKyMEr3lXkxtHc\""
         ],
         "X-Ratelimit-Limit": [
           "40"
@@ -176,7 +179,7 @@
           "35"
         ],
         "X-Ratelimit-Reset": [
-          "9.751"
+          "9.562"
         ]
       },
       "body": {
@@ -185,8 +188,8 @@
             "id": "00000000-0000-4000-8000-000000000008",
             "role": "developer",
             "email": "kit+ch-pending@example.com",
-            "createdAt": "2026-11-20T05:08:54Z",
-            "expireAt": "2026-12-05T05:08:54Z",
+            "createdAt": "2026-12-20T05:08:03Z",
+            "expireAt": "2027-01-04T05:08:03Z",
             "assignedRoles": [
               {
                 "roleId": "00000000-0000-4000-8000-000000000003",
@@ -210,7 +213,7 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"84c-SYnMdVp+isNmuUVZ2azPYHIgLuI\""
+          "W/\"84c-DX8Qr5fpI5+l+Ab9KTcqB1zJu/0\""
         ],
         "X-Ratelimit-Limit": [
           "40"
@@ -222,7 +225,7 @@
           "34"
         ],
         "X-Ratelimit-Reset": [
-          "9.713"
+          "9.368"
         ]
       },
       "body": {
@@ -241,7 +244,7 @@
               }
             ],
             "state": "enabled",
-            "usedAt": "2026-12-01T06:27:00Z",
+            "usedAt": "2027-01-01T06:18:00Z",
             "ipAccessList": [
               {
                 "source": "0.0.0.0/0",
@@ -330,7 +333,7 @@
               }
             ],
             "state": "enabled",
-            "usedAt": "2026-12-01T06:28:00Z",
+            "usedAt": "2027-01-01T06:18:00Z",
             "ipAccessList": [
               {
                 "source": "0.0.0.0/0",
@@ -356,7 +359,7 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"4796-ULanN5DHYRRyVyJ8y5Uy9wxEX9s\""
+          "W/\"50b9-GgrUPMWLpf68ZWyzrJZiprLWJcw\""
         ],
         "X-Ratelimit-Limit": [
           "40"
@@ -368,7 +371,7 @@
           "33"
         ],
         "X-Ratelimit-Reset": [
-          "9.669"
+          "9.281"
         ]
       },
       "body": {
@@ -389,14 +392,28 @@
                 "roleId": "00000000-0000-4000-8000-000000000002",
                 "allowDeny": "ALLOW",
                 "permissions": [
-                  "sql-console:database:access"
+                  "control-plane:organization:view",
+                  "control-plane:organization:manage",
+                  "control-plane:organization:create-service",
+                  "control-plane:organization:view-members",
+                  "control-plane:organization:manage-billing",
+                  "control-plane:organization:view-billing",
+                  "control-plane:organization:view-api-keys",
+                  "control-plane:organization:create-api-keys",
+                  "control-plane:organization:update-api-keys",
+                  "control-plane:organization:delete-api-keys",
+                  "control-plane:organization:view-notification-settings",
+                  "control-plane:organization:manage-notification-settings",
+                  "control-plane:organization:view-activities",
+                  "control-plane:organization:view-udfs",
+                  "control-plane:organization:manage-udfs",
+                  "control-plane:support:manage",
+                  "control-plane:librechat:manage"
                 ],
                 "resources": [
-                  "instance/*"
+                  "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b"
                 ],
-                "tags": {
-                  "roleV2": "sql-console-admin"
-                }
+                "tags": {}
               },
               {
                 "id": "00000000-0000-4000-8000-000000000019",
@@ -424,6 +441,8 @@
                   "control-plane:service:view-schema-advisor",
                   "control-plane:service:manage-schema-advisor",
                   "control-plane:service:manage-mcp",
+                  "control-plane:service:run-mcp-queries",
+                  "control-plane:service:manage-data-access",
                   "control-plane:service:view-monitoring"
                 ],
                 "resources": [
@@ -452,32 +471,33 @@
                 "roleId": "00000000-0000-4000-8000-000000000002",
                 "allowDeny": "ALLOW",
                 "permissions": [
-                  "control-plane:organization:view",
-                  "control-plane:organization:manage",
-                  "control-plane:organization:create-service",
-                  "control-plane:organization:view-members",
-                  "control-plane:organization:manage-billing",
-                  "control-plane:organization:view-billing",
-                  "control-plane:organization:view-api-keys",
-                  "control-plane:organization:create-api-keys",
-                  "control-plane:organization:update-api-keys",
-                  "control-plane:organization:delete-api-keys",
-                  "control-plane:organization:view-notification-settings",
-                  "control-plane:organization:manage-notification-settings",
-                  "control-plane:organization:view-activities",
-                  "control-plane:organization:view-udfs",
-                  "control-plane:organization:manage-udfs",
-                  "control-plane:support:manage",
-                  "control-plane:librechat:manage"
+                  "control-plane:clickstack-service:access",
+                  "control-plane:clickstack-service:manage",
+                  "control-plane:clickstack-service:delete"
                 ],
                 "resources": [
-                  "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b"
+                  "clickstack/*"
                 ],
                 "tags": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000022",
+                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+                "roleId": "00000000-0000-4000-8000-000000000002",
+                "allowDeny": "ALLOW",
+                "permissions": [
+                  "sql-console:database:access"
+                ],
+                "resources": [
+                  "instance/*"
+                ],
+                "tags": {
+                  "roleV2": "sql-console-admin"
+                }
               }
             ],
             "createdAt": "2026-02-03T17:10:10.145Z",
-            "updatedAt": "2026-12-01T06:17:03.124Z",
+            "updatedAt": "2027-01-01T06:17:02.780Z",
             "type": "system"
           },
           {
@@ -490,7 +510,7 @@
             ],
             "policies": [
               {
-                "id": "00000000-0000-4000-8000-000000000022",
+                "id": "00000000-0000-4000-8000-000000000023",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
                 "roleId": "00000000-0000-4000-8000-000000000006",
                 "allowDeny": "ALLOW",
@@ -508,20 +528,20 @@
               }
             ],
             "createdAt": "2026-02-03T17:10:10.302Z",
-            "updatedAt": "2026-12-01T06:17:03.127Z",
+            "updatedAt": "2027-01-01T06:17:02.786Z",
             "type": "system"
           },
           {
-            "id": "00000000-0000-4000-8000-000000000023",
+            "id": "00000000-0000-4000-8000-000000000024",
             "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "ownerId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "name": "Service API Reader",
             "actors": [],
             "policies": [
               {
-                "id": "00000000-0000-4000-8000-000000000024",
+                "id": "00000000-0000-4000-8000-000000000025",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000023",
+                "roleId": "00000000-0000-4000-8000-000000000024",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:organization:view",
@@ -536,22 +556,9 @@
                 "tags": {}
               },
               {
-                "id": "00000000-0000-4000-8000-000000000025",
-                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000023",
-                "allowDeny": "ALLOW",
-                "permissions": [
-                  "control-plane:postgres-service:view"
-                ],
-                "resources": [
-                  "postgres/*"
-                ],
-                "tags": {}
-              },
-              {
                 "id": "00000000-0000-4000-8000-000000000026",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000023",
+                "roleId": "00000000-0000-4000-8000-000000000024",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:service:view",
@@ -567,23 +574,49 @@
                   "instance/*"
                 ],
                 "tags": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000027",
+                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+                "roleId": "00000000-0000-4000-8000-000000000024",
+                "allowDeny": "ALLOW",
+                "permissions": [
+                  "control-plane:postgres-service:view"
+                ],
+                "resources": [
+                  "postgres/*"
+                ],
+                "tags": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000028",
+                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+                "roleId": "00000000-0000-4000-8000-000000000024",
+                "allowDeny": "ALLOW",
+                "permissions": [
+                  "control-plane:clickstack-service:access"
+                ],
+                "resources": [
+                  "clickstack/*"
+                ],
+                "tags": {}
               }
             ],
             "createdAt": "2026-02-03T17:10:10.379Z",
-            "updatedAt": "2026-12-01T06:17:03.129Z",
+            "updatedAt": "2027-01-01T06:17:02.788Z",
             "type": "system"
           },
           {
-            "id": "00000000-0000-4000-8000-000000000027",
+            "id": "00000000-0000-4000-8000-000000000029",
             "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "ownerId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "name": "Service API Admin",
             "actors": [],
             "policies": [
               {
-                "id": "00000000-0000-4000-8000-000000000028",
+                "id": "00000000-0000-4000-8000-000000000030",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000027",
+                "roleId": "00000000-0000-4000-8000-000000000029",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:organization:view",
@@ -598,9 +631,9 @@
                 "tags": {}
               },
               {
-                "id": "00000000-0000-4000-8000-000000000029",
+                "id": "00000000-0000-4000-8000-000000000031",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000027",
+                "roleId": "00000000-0000-4000-8000-000000000029",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:service:view",
@@ -623,6 +656,7 @@
                   "control-plane:service:view-schema-advisor",
                   "control-plane:service:manage-schema-advisor",
                   "control-plane:service:manage-mcp",
+                  "control-plane:service:manage-data-access",
                   "control-plane:service:view-monitoring"
                 ],
                 "resources": [
@@ -631,9 +665,9 @@
                 "tags": {}
               },
               {
-                "id": "00000000-0000-4000-8000-000000000030",
+                "id": "00000000-0000-4000-8000-000000000032",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000027",
+                "roleId": "00000000-0000-4000-8000-000000000029",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:postgres-service:view",
@@ -644,10 +678,25 @@
                   "postgres/*"
                 ],
                 "tags": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000033",
+                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+                "roleId": "00000000-0000-4000-8000-000000000029",
+                "allowDeny": "ALLOW",
+                "permissions": [
+                  "control-plane:clickstack-service:access",
+                  "control-plane:clickstack-service:manage",
+                  "control-plane:clickstack-service:delete"
+                ],
+                "resources": [
+                  "clickstack/*"
+                ],
+                "tags": {}
               }
             ],
             "createdAt": "2026-02-03T17:10:10.456Z",
-            "updatedAt": "2026-12-01T06:17:03.131Z",
+            "updatedAt": "2027-01-01T06:17:02.791Z",
             "type": "system"
           },
           {
@@ -661,7 +710,7 @@
             ],
             "policies": [
               {
-                "id": "00000000-0000-4000-8000-000000000031",
+                "id": "00000000-0000-4000-8000-000000000034",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
                 "roleId": "00000000-0000-4000-8000-000000000003",
                 "allowDeny": "ALLOW",
@@ -676,7 +725,7 @@
               }
             ],
             "createdAt": "2026-02-03T17:10:10.537Z",
-            "updatedAt": "2026-12-01T06:17:03.133Z",
+            "updatedAt": "2027-01-01T06:17:02.794Z",
             "type": "system"
           },
           {
@@ -689,22 +738,7 @@
             ],
             "policies": [
               {
-                "id": "00000000-0000-4000-8000-000000000032",
-                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000004",
-                "allowDeny": "ALLOW",
-                "permissions": [
-                  "sql-console:database:access"
-                ],
-                "resources": [
-                  "instance/*"
-                ],
-                "tags": {
-                  "roleV2": "sql-console-readonly"
-                }
-              },
-              {
-                "id": "00000000-0000-4000-8000-000000000033",
+                "id": "00000000-0000-4000-8000-000000000035",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
                 "roleId": "00000000-0000-4000-8000-000000000004",
                 "allowDeny": "ALLOW",
@@ -719,20 +753,7 @@
                 "tags": {}
               },
               {
-                "id": "00000000-0000-4000-8000-000000000034",
-                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000004",
-                "allowDeny": "ALLOW",
-                "permissions": [
-                  "control-plane:postgres-service:view"
-                ],
-                "resources": [
-                  "postgres/*"
-                ],
-                "tags": {}
-              },
-              {
-                "id": "00000000-0000-4000-8000-000000000035",
+                "id": "00000000-0000-4000-8000-000000000036",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
                 "roleId": "00000000-0000-4000-8000-000000000004",
                 "allowDeny": "ALLOW",
@@ -750,23 +771,79 @@
                   "instance/*"
                 ],
                 "tags": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000037",
+                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+                "roleId": "00000000-0000-4000-8000-000000000004",
+                "allowDeny": "ALLOW",
+                "permissions": [
+                  "control-plane:postgres-service:view"
+                ],
+                "resources": [
+                  "postgres/*"
+                ],
+                "tags": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000038",
+                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+                "roleId": "00000000-0000-4000-8000-000000000004",
+                "allowDeny": "ALLOW",
+                "permissions": [
+                  "control-plane:clickstack-service:access"
+                ],
+                "resources": [
+                  "clickstack/*"
+                ],
+                "tags": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000039",
+                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+                "roleId": "00000000-0000-4000-8000-000000000004",
+                "allowDeny": "ALLOW",
+                "permissions": [
+                  "sql-console:database:access"
+                ],
+                "resources": [
+                  "instance/*"
+                ],
+                "tags": {
+                  "roleV2": "sql-console-readonly"
+                }
               }
             ],
             "createdAt": "2026-02-03T17:10:10.612Z",
-            "updatedAt": "2026-12-01T06:17:03.135Z",
+            "updatedAt": "2027-01-01T06:17:02.796Z",
             "type": "system"
           },
           {
-            "id": "00000000-0000-4000-8000-000000000036",
+            "id": "00000000-0000-4000-8000-000000000040",
             "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "ownerId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "name": "Service Admin",
             "actors": [],
             "policies": [
               {
-                "id": "00000000-0000-4000-8000-000000000037",
+                "id": "00000000-0000-4000-8000-000000000041",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000036",
+                "roleId": "00000000-0000-4000-8000-000000000040",
+                "allowDeny": "ALLOW",
+                "permissions": [
+                  "control-plane:clickstack-service:access",
+                  "control-plane:clickstack-service:manage",
+                  "control-plane:clickstack-service:delete"
+                ],
+                "resources": [
+                  "clickstack/*"
+                ],
+                "tags": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000042",
+                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+                "roleId": "00000000-0000-4000-8000-000000000040",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "sql-console:database:access"
@@ -779,9 +856,9 @@
                 }
               },
               {
-                "id": "00000000-0000-4000-8000-000000000038",
+                "id": "00000000-0000-4000-8000-000000000043",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000036",
+                "roleId": "00000000-0000-4000-8000-000000000040",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:organization:view",
@@ -794,9 +871,9 @@
                 "tags": {}
               },
               {
-                "id": "00000000-0000-4000-8000-000000000039",
+                "id": "00000000-0000-4000-8000-000000000044",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000036",
+                "roleId": "00000000-0000-4000-8000-000000000040",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:service:view",
@@ -819,6 +896,7 @@
                   "control-plane:service:view-schema-advisor",
                   "control-plane:service:manage-schema-advisor",
                   "control-plane:service:manage-mcp",
+                  "control-plane:service:manage-data-access",
                   "control-plane:service:view-monitoring"
                 ],
                 "resources": [
@@ -827,9 +905,9 @@
                 "tags": {}
               },
               {
-                "id": "00000000-0000-4000-8000-000000000040",
+                "id": "00000000-0000-4000-8000-000000000045",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000036",
+                "roleId": "00000000-0000-4000-8000-000000000040",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:postgres-service:view",
@@ -843,20 +921,20 @@
               }
             ],
             "createdAt": "2026-02-03T17:10:10.693Z",
-            "updatedAt": "2026-12-01T06:17:03.137Z",
+            "updatedAt": "2027-01-01T06:17:02.798Z",
             "type": "system"
           },
           {
-            "id": "00000000-0000-4000-8000-000000000041",
+            "id": "00000000-0000-4000-8000-000000000046",
             "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "ownerId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "name": "Organization API Reader",
             "actors": [],
             "policies": [
               {
-                "id": "00000000-0000-4000-8000-000000000042",
+                "id": "00000000-0000-4000-8000-000000000047",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000041",
+                "roleId": "00000000-0000-4000-8000-000000000046",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:organization:view",
@@ -872,20 +950,20 @@
               }
             ],
             "createdAt": "2026-02-03T17:10:10.224Z",
-            "updatedAt": "2026-12-01T06:17:03.126Z",
+            "updatedAt": "2027-01-01T06:17:02.783Z",
             "type": "system"
           },
           {
-            "id": "00000000-0000-4000-8000-000000000043",
+            "id": "00000000-0000-4000-8000-000000000048",
             "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "ownerId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "name": "Basic Service API Reader",
             "actors": [],
             "policies": [
               {
-                "id": "00000000-0000-4000-8000-000000000044",
+                "id": "00000000-0000-4000-8000-000000000049",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000043",
+                "roleId": "00000000-0000-4000-8000-000000000048",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:organization:view",
@@ -897,22 +975,9 @@
                 "tags": {}
               },
               {
-                "id": "00000000-0000-4000-8000-000000000045",
+                "id": "00000000-0000-4000-8000-000000000050",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000043",
-                "allowDeny": "ALLOW",
-                "permissions": [
-                  "control-plane:postgres-service:view"
-                ],
-                "resources": [
-                  "postgres/*"
-                ],
-                "tags": {}
-              },
-              {
-                "id": "00000000-0000-4000-8000-000000000046",
-                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000043",
+                "roleId": "00000000-0000-4000-8000-000000000048",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:service:view",
@@ -923,23 +988,49 @@
                   "instance/*"
                 ],
                 "tags": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000051",
+                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+                "roleId": "00000000-0000-4000-8000-000000000048",
+                "allowDeny": "ALLOW",
+                "permissions": [
+                  "control-plane:postgres-service:view"
+                ],
+                "resources": [
+                  "postgres/*"
+                ],
+                "tags": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000052",
+                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+                "roleId": "00000000-0000-4000-8000-000000000048",
+                "allowDeny": "ALLOW",
+                "permissions": [
+                  "control-plane:clickstack-service:access"
+                ],
+                "resources": [
+                  "clickstack/*"
+                ],
+                "tags": {}
               }
             ],
             "createdAt": "2026-02-03T17:10:10.772Z",
-            "updatedAt": "2026-12-01T06:17:03.138Z",
+            "updatedAt": "2027-01-01T06:17:02.801Z",
             "type": "system"
           },
           {
-            "id": "00000000-0000-4000-8000-000000000047",
+            "id": "00000000-0000-4000-8000-000000000053",
             "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "ownerId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
             "name": "Basic Service Reader",
             "actors": [],
             "policies": [
               {
-                "id": "00000000-0000-4000-8000-000000000048",
+                "id": "00000000-0000-4000-8000-000000000054",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000047",
+                "roleId": "00000000-0000-4000-8000-000000000053",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:organization:view",
@@ -951,22 +1042,9 @@
                 "tags": {}
               },
               {
-                "id": "00000000-0000-4000-8000-000000000049",
+                "id": "00000000-0000-4000-8000-000000000055",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000047",
-                "allowDeny": "ALLOW",
-                "permissions": [
-                  "control-plane:postgres-service:view"
-                ],
-                "resources": [
-                  "postgres/*"
-                ],
-                "tags": {}
-              },
-              {
-                "id": "00000000-0000-4000-8000-000000000050",
-                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
-                "roleId": "00000000-0000-4000-8000-000000000047",
+                "roleId": "00000000-0000-4000-8000-000000000053",
                 "allowDeny": "ALLOW",
                 "permissions": [
                   "control-plane:service:view",
@@ -982,10 +1060,36 @@
                   "instance/*"
                 ],
                 "tags": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000056",
+                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+                "roleId": "00000000-0000-4000-8000-000000000053",
+                "allowDeny": "ALLOW",
+                "permissions": [
+                  "control-plane:postgres-service:view"
+                ],
+                "resources": [
+                  "postgres/*"
+                ],
+                "tags": {}
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000057",
+                "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+                "roleId": "00000000-0000-4000-8000-000000000053",
+                "allowDeny": "ALLOW",
+                "permissions": [
+                  "control-plane:clickstack-service:access"
+                ],
+                "resources": [
+                  "clickstack/*"
+                ],
+                "tags": {}
               }
             ],
             "createdAt": "2026-03-11T15:48:59.383Z",
-            "updatedAt": "2026-12-01T06:17:03.140Z",
+            "updatedAt": "2027-01-01T06:17:02.804Z",
             "type": "system"
           },
           {
@@ -998,7 +1102,7 @@
             ],
             "policies": [
               {
-                "id": "00000000-0000-4000-8000-000000000051",
+                "id": "00000000-0000-4000-8000-000000000058",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
                 "roleId": "00000000-0000-4000-8000-000000000016",
                 "allowDeny": "ALLOW",
@@ -1031,7 +1135,7 @@
             ],
             "policies": [
               {
-                "id": "00000000-0000-4000-8000-000000000052",
+                "id": "00000000-0000-4000-8000-000000000059",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
                 "roleId": "00000000-0000-4000-8000-000000000005",
                 "allowDeny": "ALLOW",
@@ -1046,7 +1150,7 @@
                 "tags": {}
               },
               {
-                "id": "00000000-0000-4000-8000-000000000053",
+                "id": "00000000-0000-4000-8000-000000000060",
                 "tenantId": "organization/8c1f2a4e-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
                 "roleId": "00000000-0000-4000-8000-000000000005",
                 "allowDeny": "ALLOW",
@@ -1067,7 +1171,7 @@
         ],
         "limit": 250,
         "nextCursor": null,
-        "requestId": "00000000-0000-4000-8000-000000000054",
+        "requestId": "00000000-0000-4000-8000-000000000061",
         "status": 200
       }
     },
@@ -1090,12 +1194,12 @@
         ],
         "data": [
           {
-            "version": "26.8.1.780"
+            "version": "26.8.1.1113"
           }
         ],
         "rows": 1,
         "statistics": {
-          "elapsed": 0.001183801,
+          "elapsed": 0.001365871,
           "rows_read": 1,
           "bytes_read": 1
         }
@@ -1202,13 +1306,32 @@
               ""
             ],
             "host_ip": [
-              "10.87.1.221",
-              "fe80::809:4aff:fe3b:8dbe"
+              "10.87.81.42",
+              "fe80::380c:82ff:feb8:6d90"
             ],
             "host_names": [
               "localhost",
               "c-kit-server-0.c-kit-server-headless.ns-kit.svc.cluster.local"
             ],
+            "host_names_regexp": [],
+            "host_names_like": []
+          },
+          {
+            "name": "billing-sa-internal",
+            "storage": "users_xml",
+            "auth_types": [
+              "jwt"
+            ],
+            "valid_until": [
+              "1970-01-01T00:00:00Z"
+            ],
+            "second_factors": [
+              ""
+            ],
+            "host_ip": [
+              "::\/0"
+            ],
+            "host_names": [],
             "host_names_regexp": [],
             "host_names_like": []
           },
@@ -1342,8 +1465,8 @@
               ""
             ],
             "host_ip": [
-              "10.87.1.221",
-              "fe80::809:4aff:fe3b:8dbe",
+              "10.87.81.42",
+              "fe80::380c:82ff:feb8:6d90",
               "10.0.0.0\/8"
             ],
             "host_names": [
@@ -1365,8 +1488,8 @@
               ""
             ],
             "host_ip": [
-              "10.87.1.221",
-              "fe80::809:4aff:fe3b:8dbe",
+              "10.87.81.42",
+              "fe80::380c:82ff:feb8:6d90",
               "10.0.0.0\/8"
             ],
             "host_names": [
@@ -1407,8 +1530,8 @@
               ""
             ],
             "host_ip": [
-              "10.87.1.221",
-              "fe80::809:4aff:fe3b:8dbe"
+              "10.87.81.42",
+              "fe80::380c:82ff:feb8:6d90"
             ],
             "host_names": [
               "localhost",
@@ -1430,13 +1553,32 @@
               ""
             ],
             "host_ip": [
-              "10.87.1.221",
-              "fe80::809:4aff:fe3b:8dbe"
+              "10.87.81.42",
+              "fe80::380c:82ff:feb8:6d90"
             ],
             "host_names": [
               "localhost",
               "c-kit-server-0.c-kit-server-headless.ns-kit.svc.cluster.local"
             ],
+            "host_names_regexp": [],
+            "host_names_like": []
+          },
+          {
+            "name": "operator-sa-internal",
+            "storage": "users_xml",
+            "auth_types": [
+              "jwt"
+            ],
+            "valid_until": [
+              "1970-01-01T00:00:00Z"
+            ],
+            "second_factors": [
+              ""
+            ],
+            "host_ip": [
+              "::\/0"
+            ],
+            "host_names": [],
             "host_names_regexp": [],
             "host_names_like": []
           },
@@ -1519,11 +1661,11 @@
             "host_names_like": []
           }
         ],
-        "rows": 18,
+        "rows": 20,
         "statistics": {
-          "elapsed": 0.002836698,
-          "rows_read": 18,
-          "bytes_read": 4610
+          "elapsed": 0.003188051,
+          "rows_read": 20,
+          "bytes_read": 4994
         }
       }
     },
@@ -1580,7 +1722,7 @@
         ],
         "rows": 7,
         "statistics": {
-          "elapsed": 0.001219549,
+          "elapsed": 0.001451304,
           "rows_read": 7,
           "bytes_read": 394
         }
@@ -1691,9 +1833,9 @@
         ],
         "rows": 8,
         "statistics": {
-          "elapsed": 0.004052966,
-          "rows_read": 26,
-          "bytes_read": 5146
+          "elapsed": 0.004754039,
+          "rows_read": 28,
+          "bytes_read": 5530
         }
       }
     },
@@ -1803,6 +1945,630 @@
             "column": null,
             "is_partial_revoke": 0,
             "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "AI FUNCTIONS",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "ALTER",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "ARROW FLIGHT",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "AZURE",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "BACKUP",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "BIGQUERY",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "CHECK",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "CLUSTER",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "CREATE",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "DISK",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "DROP",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "FILE",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "HANDLER ADMIN",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "HDFS",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "HIVE",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "INHERIT TABLE SECRETS",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "INSERT",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "INTROSPECTION",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "JDBC",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "KAFKA",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "KILL QUERY",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "KILL TRANSACTION",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "MONGO",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "MOVE PARTITION BETWEEN SHARDS",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "MYSQL",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "NATS",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "ODBC",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "OPTIMIZE",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "POSTGRES",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "RABBITMQ",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "READ",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "REDIS",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "REMOTE",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "S3",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "SELECT",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "SET DEFINER",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "SHOW",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "SOURCES",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "SQLITE",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "SYSTEM",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "TABLE ENGINE",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "TRUNCATE",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "UNDROP TABLE",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "URL",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "WRITE",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "YTSAURUS",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "dictGet",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "access_type": "displaySecretsInShowAndSelect",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 0,
             "access_object": "",
             "is_wildcard": 0,
             "user_storage": "users_xml"
@@ -2055,6 +2821,19 @@
             "user_storage": "users_xml"
           },
           {
+            "user_name": "operator-sa-internal",
+            "role_name": null,
+            "access_type": "ALL",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 0,
+            "grant_option": 1,
+            "access_object": "",
+            "is_wildcard": 0,
+            "user_storage": "users_xml"
+          },
+          {
             "user_name": "prometheus-certauth-internal",
             "role_name": null,
             "access_type": "CREATE TEMPORARY TABLE",
@@ -2266,11 +3045,11 @@
             "user_name": null,
             "role_name": "default_role",
             "access_type": "ALTER",
-            "database": null,
+            "database": "system",
             "table": null,
             "column": null,
-            "is_partial_revoke": 0,
-            "grant_option": 1,
+            "is_partial_revoke": 1,
+            "grant_option": 0,
             "access_object": "",
             "is_wildcard": 0,
             "user_storage": ""
@@ -2278,12 +3057,12 @@
           {
             "user_name": null,
             "role_name": "default_role",
-            "access_type": "ALTER DATABASE",
-            "database": "system",
+            "access_type": "ALTER",
+            "database": null,
             "table": null,
             "column": null,
-            "is_partial_revoke": 1,
-            "grant_option": 0,
+            "is_partial_revoke": 0,
+            "grant_option": 1,
             "access_object": "",
             "is_wildcard": 0,
             "user_storage": ""
@@ -2369,19 +3148,6 @@
           {
             "user_name": null,
             "role_name": "default_role",
-            "access_type": "ALTER TABLE",
-            "database": "system",
-            "table": null,
-            "column": null,
-            "is_partial_revoke": 1,
-            "grant_option": 0,
-            "access_object": "",
-            "is_wildcard": 0,
-            "user_storage": ""
-          },
-          {
-            "user_name": null,
-            "role_name": "default_role",
             "access_type": "ALTER USER",
             "database": null,
             "table": null,
@@ -2402,19 +3168,6 @@
             "is_partial_revoke": 1,
             "grant_option": 0,
             "access_object": "sql-console",
-            "is_wildcard": 0,
-            "user_storage": ""
-          },
-          {
-            "user_name": null,
-            "role_name": "default_role",
-            "access_type": "ALTER VIEW",
-            "database": "system",
-            "table": null,
-            "column": null,
-            "is_partial_revoke": 1,
-            "grant_option": 0,
-            "access_object": "",
             "is_wildcard": 0,
             "user_storage": ""
           },
@@ -3221,6 +3974,19 @@
             "is_partial_revoke": 1,
             "grant_option": 0,
             "access_object": "backups-internal",
+            "is_wildcard": 0,
+            "user_storage": ""
+          },
+          {
+            "user_name": null,
+            "role_name": "default_role",
+            "access_type": "SET DEFINER",
+            "database": null,
+            "table": null,
+            "column": null,
+            "is_partial_revoke": 1,
+            "grant_option": 0,
+            "access_object": "billing-sa-internal",
             "is_wildcard": 0,
             "user_storage": ""
           },
@@ -4122,11 +4888,11 @@
             "user_storage": ""
           }
         ],
-        "rows": 182,
+        "rows": 230,
         "statistics": {
-          "elapsed": 0.003467892,
-          "rows_read": 200,
-          "bytes_read": 18695
+          "elapsed": 0.003766775,
+          "rows_read": 250,
+          "bytes_read": 22790
         }
       }
     },
@@ -4281,7 +5047,7 @@
         ],
         "rows": 16,
         "statistics": {
-          "elapsed": 0.001527026,
+          "elapsed": 0.001689346,
           "rows_read": 16,
           "bytes_read": 1290
         }
@@ -6521,6 +7287,19 @@
             "user_name": null,
             "role_name": null,
             "setting_name": "s3_allow_server_credentials_in_user_queries",
+            "value": "1",
+            "min": null,
+            "max": null,
+            "writability": null,
+            "inherit_profile": null,
+            "profile_storage": "users_xml",
+            "user_storage": ""
+          },
+          {
+            "profile_name": "backup",
+            "user_name": null,
+            "role_name": null,
+            "setting_name": "enable_nullable_tuple_type",
             "value": "1",
             "min": null,
             "max": null,
@@ -11354,6 +12133,19 @@
           },
           {
             "profile_name": null,
+            "user_name": "billing-sa-internal",
+            "role_name": null,
+            "setting_name": null,
+            "value": null,
+            "min": null,
+            "max": null,
+            "writability": null,
+            "inherit_profile": "operator",
+            "profile_storage": "",
+            "user_storage": "users_xml"
+          },
+          {
+            "profile_name": null,
             "user_name": "epack_collector",
             "role_name": null,
             "setting_name": "readonly",
@@ -11432,6 +12224,19 @@
           },
           {
             "profile_name": null,
+            "user_name": "operator-sa-internal",
+            "role_name": null,
+            "setting_name": null,
+            "value": null,
+            "min": null,
+            "max": null,
+            "writability": null,
+            "inherit_profile": "operator",
+            "profile_storage": "",
+            "user_storage": "users_xml"
+          },
+          {
+            "profile_name": null,
             "user_name": "prometheus-certauth-internal",
             "role_name": null,
             "setting_name": null,
@@ -11496,11 +12301,11 @@
             "user_storage": ""
           }
         ],
-        "rows": 550,
+        "rows": 553,
         "statistics": {
-          "elapsed": 0.007431716,
-          "rows_read": 584,
-          "bytes_read": 75522
+          "elapsed": 0.007844039,
+          "rows_read": 589,
+          "bytes_read": 76240
         }
       }
     },
@@ -11591,7 +12396,7 @@
         ],
         "rows": 3,
         "statistics": {
-          "elapsed": 0.002119709,
+          "elapsed": 0.002431045,
           "rows_read": 3,
           "bytes_read": 384
         }
@@ -11732,7 +12537,7 @@
         ],
         "rows": 3,
         "statistics": {
-          "elapsed": 0.004071016,
+          "elapsed": 0.004508751,
           "rows_read": 6,
           "bytes_read": 794
         }
@@ -11804,7 +12609,7 @@
         ],
         "rows": 1,
         "statistics": {
-          "elapsed": 0.001685217,
+          "elapsed": 0.001993641,
           "rows_read": 1,
           "bytes_read": 162
         }
